@@ -1,0 +1,99 @@
+.review-line{background:var(--soft);border-bottom:1px solid var(--line)}
+.review-line .wrap{display:flex;align-items:center;gap:18px;padding:8px 0;font-size:12px}
+.review-line span{margin-right:auto;display:flex;align-items:center;gap:7px;color:var(--muted)}
+.review-line span:before{content:'';width:6px;height:6px;background:#d08d36;border-radius:50%}
+.review-line button:hover,.review-line a:hover,.lab-bottom a:hover{text-decoration:underline}
+.lab-shelf,.lab-page{padding-top:30px;overflow-wrap:anywhere}
+.lab-back,.lab-controls,.lab-controls label,.lab-actions,.lab-options button,.lab-track-heading a,.lab-track-heading small,.lab-card small,.lab-card>div span,.lab-links a,.lab-head,.lab-bottom,.lab-track-heading,.lab-promo,.lab-chapters button,.lab-controls span{display:flex;align-items:center;gap:8px}
+.lab-back{width:fit-content;color:var(--muted);font-size:14px}
+.lab-back:hover{color:var(--ink)}
+.lab-head,.lab-track-heading,.lab-bottom,.lab-card small,.lab-links a,.lab-controls,.lab-actions{justify-content:space-between}
+.lab-head{margin:20px 0 28px;gap:24px;flex-wrap:wrap}
+.lab-head h1{font-size:clamp(27px,3vw,42px);line-height:1.26;letter-spacing:-.035em;font-weight:650;text-wrap:balance}
+.lab-head p,.lab-track>p{max-width:800px;font-size:15px;color:var(--muted);margin-top:10px;line-height:1.75}
+.lab-meter{width:180px;display:grid;gap:10px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.lab-meter progress,.lab-drill progress{width:100%;height:5px;border:0;appearance:none;border-radius:12px;background:var(--soft);overflow:hidden;display:block}
+.lab-meter progress::-webkit-progress-bar,.lab-drill progress::-webkit-progress-bar{background:var(--soft)}
+.lab-meter progress::-webkit-progress-value,.lab-drill progress::-webkit-progress-value{background:var(--ink);border-radius:10px}
+.lab-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 26px}
+.lab-tabs button{border-radius:100px;border:1px solid var(--line);padding:9px 17px;font-weight:500}
+.lab-tabs button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.lab-tabs button[aria-pressed=false]:hover{background:var(--soft)}
+.lab-track{padding:27px 0 38px;border-top:1px solid var(--line)}
+.lab-track-heading h2,.lab-drill h2{font-size:clamp(19px,1.7vw,24px);font-weight:610;letter-spacing:-.02em}
+.lab-track-heading a,.lab-track-heading small,.lab-card small,.lab-controls,.lab-bottom{color:var(--muted);font-size:13px}
+.lab-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:22px}
+.lab-card{display:flex;flex-direction:column;min-width:0;gap:12px;transition:transform .18s ease}
+.lab-card>div{position:relative;aspect-ratio:16/9;border-radius:17px;background:var(--soft);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.lab-card img{width:100%;height:100%;object-fit:cover}
+.lab-card>div span{position:absolute;right:10px;bottom:10px;padding:4px 9px;border-radius:30px;background:#131416b8;color:white;backdrop-filter:blur(12px);font-size:12px;font-variant-numeric:tabular-nums}
+.lab-card h3{font-size:17px;font-weight:590;line-height:1.5}
+.lab-card small{margin-top:auto}
+.lab-card:hover{transform:translateY(-3px)}
+.lab-promo,.lab-links a{padding:16px 20px;background:var(--surface);border-radius:16px;border:1px solid var(--line)}
+.lab-promo{gap:24px;margin-top:30px;flex-wrap:wrap}
+.lab-promo span{color:var(--muted)}
+.lab-promo b{margin-left:auto;font-weight:500}
+.lab-links{display:grid;gap:11px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));margin:24px 0}
+.lab-links a:hover,.lab-promo:hover{border-color:var(--silver)}
+.lab-layout{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(345px,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.lab-film video{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:#171a20;border-radius:20px}
+.lab-film video::cue{font-size:80%}
+.lab-controls{margin:17px 0 20px;flex-wrap:wrap}
+.lab-controls input{accent-color:var(--ink)}
+.lab-controls label{cursor:pointer}
+.lab-chapters{display:grid;gap:4px}
+.lab-chapters button{border-radius:12px;padding:12px 16px;text-align:left;line-height:1.5;gap:15px}
+.lab-chapters button:hover{background:var(--soft)}
+.lab-chapters button[aria-current]{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-weight:600}
+.lab-chapters button span:first-child,.lab-chapters time{font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.lab-chapters time{margin-left:auto}
+.lab-drill,.lab-simulation,.lab-notes{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,2.2vw,32px);min-width:0}
+.lab-drill progress{margin:16px 0 24px}
+.lab-facts{display:flex;flex-direction:column;gap:7px;background:var(--bg);border-radius:15px;padding:17px 19px;margin-bottom:24px}
+.lab-facts strong{font-size:15px;margin-bottom:2px}
+.lab-facts span,.lab-feedback{color:var(--muted);line-height:1.7}
+.lab-drill h2{font-size:20px}
+.lab-options{display:grid;margin:20px 0 15px;gap:10px}
+.lab-options button{text-align:left;gap:12px;border:1px solid var(--line);padding:13px 15px;border-radius:14px;line-height:1.5}
+.lab-options button span{background:var(--soft);width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px}
+.lab-options button:hover{border-color:var(--silver)}
+.lab-options .correct{background:#33a27814;border-color:#27916d}
+.lab-options .again{background:#db903813;border-color:#be782b}
+.lab-feedback{min-height:48px;font-size:14px}
+.lab-actions{margin-top:16px;flex-wrap:wrap}
+.lab-passed{margin-top:15px;font-size:13px}
+.lab-simulation,.lab-notes{margin-top:28px;scroll-margin-top:100px}
+.lab-notes summary{cursor:pointer;font-size:16px;font-weight:550}
+.lab-notes .prose{margin:24px 0 0;max-width:780px}
+.lab-bottom{margin:28px 0;flex-wrap:wrap}
+@media(max-width:1020px){.lab-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-layout{grid-template-columns:minmax(0,1.2fr) minmax(330px,1fr)}}
+@media(max-width:795px){
+.lab-layout{grid-template-columns:minmax(0,1fr)}
+.lab-page,.lab-shelf{padding-top:21px}
+.lab-chapters{display:flex;overflow-x:auto;scrollbar-width:thin}
+.lab-chapters button{flex:none;gap:8px;font-size:13px;background:var(--soft)}
+.lab-chapters button[aria-current]{box-shadow:inset 0 0 0 1px var(--silver)}
+.lab-head{margin:17px 0 22px;gap:14px}
+.lab-promo{gap:10px}
+.lab-head .button{min-height:36px}
+.lab-track-heading a{flex:none}
+.lab-tabs button{font-size:13px;padding:8px 12px}
+}
+@media(max-width:530px){.lab-cards{grid-template-columns:minmax(0,1fr);gap:24px}.lab-track{padding:20px 0 28px}.lab-head p,.lab-track>p{font-size:14px}.lab-meter{width:100%}.review-line .wrap{gap:10px;font-size:11px}.review-line .wrap a:nth-of-type(2){display:none}.lab-controls{gap:5px;font-size:12px}.lab-card h3{font-size:16px}.lab-card{gap:8px}.lab-simulation{padding:14px}}
+@media(prefers-reduced-motion:reduce){.lab-card:hover{transform:none}}
+.lab-simulation{padding:0;background:transparent;border:0;margin-top:26px}
+.lab-simulation>section{margin:0}
+.lab-head .lab-actions{margin:0;justify-content:start}
+.lab-demo-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lab-demo-head h2{font-size:22px;font-weight:610}
+.lab-demo{display:grid;grid-template-columns:1.7fr 1fr;align-items:center;gap:20px;margin-bottom:24px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:22px}
+.lab-demo video{width:100%;aspect-ratio:16/9;border-radius:12px}
+.lab-demo-cues{display:grid;gap:6px}
+.lab-demo-cues button{display:flex;gap:10px;padding:9px;text-align:left;border-radius:10px;line-height:1.65}
+.lab-demo-cues button:hover{background:var(--soft)}
+.lab-demo-cues time{font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.lab-hint{margin:6px 0 10px;color:var(--muted);font-size:13px;line-height:1.8}
+.lab-hint summary{cursor:pointer}
+.lab-hint p{margin-top:8px;color:var(--ink)}
+@media(max-width:830px){.lab-demo{grid-template-columns:1fr;padding:12px}.lab-demo-cues{font-size:13px}.lab-demo-head .button{font-size:12px}}

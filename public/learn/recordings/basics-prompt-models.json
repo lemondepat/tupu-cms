@@ -1,0 +1,52 @@
+[
+  {
+    "seconds": 0,
+    "title": "为香水建立图片节点",
+    "step": 1
+  },
+  {
+    "seconds": 13.31,
+    "title": "把材质和光线写进提示词",
+    "step": 2
+  },
+  {
+    "seconds": 27.38,
+    "title": "用「多选」配好两款模型",
+    "step": 3
+  },
+  {
+    "seconds": 39.05,
+    "title": "用同一段提示词对照两张图",
+    "step": 4
+  },
+  {
+    "seconds": 48.92,
+    "title": "比较瓶盖和玻璃，设为主图",
+    "step": 5
+  },
+  {
+    "seconds": 62.38,
+    "title": "回到单选，开启透明背景",
+    "step": 6
+  },
+  {
+    "seconds": 76.25,
+    "title": "去掉台面和背景，试做透明 PNG",
+    "step": 7
+  },
+  {
+    "seconds": 88.93,
+    "title": "选择 SVG，试做矢量图标",
+    "step": 8
+  },
+  {
+    "seconds": 105.21,
+    "title": "设置 GIF，检查循环高光",
+    "step": 9
+  },
+  {
+    "seconds": 119.89,
+    "title": "回看五版历史，保留画布",
+    "step": 10
+  }
+]

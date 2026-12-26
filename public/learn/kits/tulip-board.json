@@ -1,0 +1,47 @@
+[
+  {
+    "seconds": 0,
+    "title": "打开原片的画板",
+    "step": 1
+  },
+  {
+    "seconds": 13.45,
+    "title": "画笔能圈定范围吗",
+    "step": 2
+  },
+  {
+    "seconds": 26.1,
+    "title": "用魔棒点瓶盖",
+    "step": 3
+  },
+  {
+    "seconds": 39.93,
+    "title": "降低容差后重新点",
+    "step": 4
+  },
+  {
+    "seconds": 53.52,
+    "title": "确认魔棒轮廓",
+    "step": 5
+  },
+  {
+    "seconds": 68.05,
+    "title": "用矩形框住瓶身",
+    "step": 6
+  },
+  {
+    "seconds": 81.23,
+    "title": "用套索补上长影",
+    "step": 7
+  },
+  {
+    "seconds": 95.08,
+    "title": "写清替换要求",
+    "step": 8
+  },
+  {
+    "seconds": 111.81,
+    "title": "关掉画板再回来",
+    "step": 9
+  }
+]

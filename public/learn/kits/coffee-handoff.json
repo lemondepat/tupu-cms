@@ -1,0 +1,37 @@
+[
+  {
+    "seconds": 0,
+    "title": "从成片找下一镜",
+    "step": 1
+  },
+  {
+    "seconds": 8.87,
+    "title": "自动关键帧没有结果",
+    "step": 2
+  },
+  {
+    "seconds": 18.91,
+    "title": "手动停在杯口",
+    "step": 3
+  },
+  {
+    "seconds": 27.91,
+    "title": "为下一镜提取尾帧",
+    "step": 4
+  },
+  {
+    "seconds": 36.13,
+    "title": "找到独立图片",
+    "step": 5
+  },
+  {
+    "seconds": 46.45,
+    "title": "从图片接出视频",
+    "step": 6
+  },
+  {
+    "seconds": 54.98,
+    "title": "让蒸汽延续",
+    "step": 7
+  }
+]

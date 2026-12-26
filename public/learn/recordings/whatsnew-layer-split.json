@@ -1,0 +1,47 @@
+[
+  {
+    "seconds": 0,
+    "title": "让一张海报多用一次",
+    "step": 1
+  },
+  {
+    "seconds": 12.75,
+    "title": "按任务选择拆分方式",
+    "step": 2
+  },
+  {
+    "seconds": 26.12,
+    "title": "保留海报，拆出新稿",
+    "step": 3
+  },
+  {
+    "seconds": 37.12,
+    "title": "选中花朵主体",
+    "step": 4
+  },
+  {
+    "seconds": 48.73,
+    "title": "单独提取花朵",
+    "step": 5
+  },
+  {
+    "seconds": 61.86,
+    "title": "从花朵接出图片节点",
+    "step": 6
+  },
+  {
+    "seconds": 72.19,
+    "title": "写清要保留的细节",
+    "step": 7
+  },
+  {
+    "seconds": 84.27,
+    "title": "查看露台样片",
+    "step": 8
+  },
+  {
+    "seconds": 94.85,
+    "title": "核对花瓣和光线",
+    "step": 9
+  }
+]

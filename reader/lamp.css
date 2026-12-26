@@ -1,0 +1,378 @@
+.lamp {
+  container-type: inline-size;
+  min-width: 0;
+}
+.lamp-view {
+  position: relative;
+  isolation: isolate;
+  border-radius: 22px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 44% 57%, #fffcf6 0%, #edeae5 85%);
+  color: #33322e;
+}
+.lamp-view.dual:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: #6b665f26;
+  pointer-events: none;
+}
+.lamp-view canvas {
+  display: block;
+  width: 100%;
+  height: clamp(290px, 51cqw, 450px);
+  touch-action: none;
+  cursor: grab;
+  outline-offset: -4px;
+  border-radius: inherit;
+}
+.lamp-view canvas:active {
+  cursor: grabbing;
+}
+.lamp-view.dual canvas {
+  height: clamp(224px, 53cqw, 465px);
+}
+.lamp-load,
+.lamp-tag,
+.lamp-tag span,
+.lamp-hint,
+.lamp-reset,
+.lamp-summary,
+.lamp-spread,
+.lamp-spread label,
+.lamp-chips,
+.lamp-chips div,
+.lamp-tools button,
+.lamp-colors,
+.lamp-custom,
+.lamp-opacity,
+.lamp-actions,
+.lamp-task div,
+.lamp-task strong,
+.lamp-actions a,
+.lamp-paint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lamp-load {
+  position: absolute;
+  inset: 0;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 13px;
+  padding: 20px;
+}
+.lamp-tag,
+.lamp-hint,
+.lamp-reset {
+  position: absolute;
+  font-size: 12px;
+  border-radius: 50px;
+}
+.lamp-tag,
+.lamp-hint {
+  pointer-events: none;
+}
+.lamp-tag {
+  top: 16px;
+  left: 16px;
+  gap: 9px;
+  background: #ffffffb0;
+  padding: 4px 14px 4px 4px;
+  box-shadow: 0 2px 6px #50422a05;
+  letter-spacing: 0.2px;
+}
+.lamp-tag b {
+  background: #2b2b29;
+  color: white;
+  border-radius: 50%;
+  text-align: center;
+  width: 25px;
+  line-height: 25px;
+}
+.lamp-tag.right {
+  left: calc(50% + 16px);
+}
+.lamp-tag i,
+.lamp-custom i {
+  display: inline-block;
+  border-radius: 50%;
+  width: 13px;
+  height: 13px;
+  box-shadow: inset 0 0 0 1px #13130f20;
+}
+.lamp-hint {
+  bottom: 18px;
+  left: 20px;
+  color: #615e58;
+}
+.lamp-reset {
+  background: #fffe;
+  width: 34px;
+  height: 34px;
+  justify-content: center;
+  right: 14px;
+  bottom: 14px;
+}
+.lamp-summary,
+.lamp-task div {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.lamp-summary {
+  padding: 20px 0;
+}
+.lamp-summary strong {
+  font-size: 18px;
+}
+.lamp-summary p,
+.lamp-task p,
+.lamp-notice {
+  margin: 4px 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.lamp-tools {
+  padding: 12px 0;
+  display: grid;
+  gap: 12px;
+  font-size: 13px;
+}
+.lamp-tools button:not(.button),
+.lamp-actions a {
+  font-size: 13px;
+}
+.lamp-tools button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.lamp-spread,
+.lamp-chips,
+.lamp-paint,
+.lamp-actions {
+  flex-wrap: wrap;
+}
+.lamp-spread label {
+  flex: 1;
+  min-width: 145px;
+  gap: 12px;
+}
+.lamp-tools input[type='range'] {
+  flex: 1;
+  min-width: 48px;
+  width: 86px;
+  accent-color: var(--ink);
+  margin: 0;
+  cursor: pointer;
+}
+.lamp-tools output {
+  width: 36px;
+  text-align: right;
+}
+.lamp-spread button,
+.lamp-chips button {
+  padding: 8px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+  background: var(--soft);
+  justify-content: center;
+}
+.lamp-chips {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  gap: 5px;
+}
+.lamp-chips div {
+  background: var(--soft);
+  padding: 3px;
+  border-radius: 15px;
+  gap: 0;
+  margin-right: 10px;
+}
+.lamp-chips div button {
+  border-radius: 12px;
+  padding: 7px 14px;
+}
+.lamp-spread button[aria-pressed='true'],
+.lamp-chips button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.lamp-paint {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  gap: 12px 17px;
+}
+.lamp-colors {
+  gap: 9px;
+}
+.lamp-colors button {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #19140e20;
+  justify-content: center;
+  color: white;
+}
+.lamp-colors button:first-child,
+.lamp-colors button:nth-child(5) {
+  color: #101819;
+}
+.lamp-colors button[aria-pressed='true'],
+.lamp-colors button:hover,
+.lamp-custom:focus-within {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 2px;
+}
+.lamp-custom {
+  position: relative;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  padding: 7px;
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.lamp-custom input {
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.lamp-opacity {
+  flex: 1;
+  min-width: 170px;
+}
+.lamp-task {
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--soft);
+}
+.lamp-task div > span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.lamp-task strong {
+  font-size: 14px;
+}
+.lamp-task button {
+  display: inline-flex;
+  color: var(--ink);
+  font-weight: 550;
+  margin: 5px 18px 0 0;
+}
+.lamp-notice {
+  font-size: 12px;
+  margin: 0;
+}
+.lamp-actions a {
+  color: var(--muted);
+  margin-left: auto;
+}
+@container (max-width:610px) {
+  .lamp-summary strong {
+    font-size: 16px;
+  }
+  .lamp-summary p {
+    font-size: 13px;
+  }
+  .lamp-summary {
+    padding: 12px 0;
+  }
+  .lamp-chips div {
+    width: 100%;
+    margin: 0 0 4px;
+  }
+  .lamp-chips div button {
+    flex: 1;
+  }
+  .lamp-chips > button {
+    padding: 7px;
+    flex: 1;
+  }
+  .lamp-actions a {
+    margin-left: 0;
+  }
+  .lamp-tools button:not(.button),
+  .lamp-actions a,
+  .lamp-tools {
+    font-size: 12px;
+  }
+  .lamp-task {
+    padding: 12px;
+  }
+}
+@container (max-width:445px) {
+  .lamp-spread {
+    gap: 6px;
+  }
+  .lamp-spread button {
+    padding: 7px 9px;
+  }
+  .lamp-spread label {
+    min-width: 120px;
+    gap: 4px;
+  }
+  .lamp-view.dual canvas {
+    height: 260px;
+  }
+  .lamp-tag {
+    left: 7px;
+    top: 10px;
+    font-size: 11px;
+    padding-right: 7px;
+    gap: 5px;
+  }
+  .lamp-tag.right {
+    left: calc(50% + 7px);
+  }
+  .lamp-tag span {
+    gap: 4px;
+  }
+  .lamp-tag i {
+    width: 10px;
+    height: 10px;
+  }
+  .lamp-tag b {
+    width: 21px;
+    line-height: 21px;
+  }
+  .lamp-hint {
+    font-size: 11px;
+    bottom: 14px;
+    left: 13px;
+  }
+  .lamp-reset {
+    bottom: 8px;
+    right: 8px;
+  }
+  .lamp-colors {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .lamp-colors button {
+    width: clamp(22px, 8.5cqw, 32px);
+    height: clamp(22px, 8.5cqw, 32px);
+  }
+  .lamp-custom {
+    padding: 6px;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .lamp-actions > .button {
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+  .lamp-chips > button {
+    padding: 6px 4px;
+  }
+}

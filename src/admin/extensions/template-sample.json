@@ -1,0 +1,22 @@
+{
+  "measuredAt": "2026-12-19T17:53:20.279Z",
+  "all": 205,
+  "withImage": 190,
+  "multiOut": 117,
+  "videoOut": 13,
+  "ecommerce": {
+    "all": 100,
+    "withImage": 95
+  },
+  "industrial": {
+    "all": 26,
+    "multiOut": 21
+  },
+  "favorites": {
+    "at": "2026-12-19T18:13:14.036Z",
+    "starredTemplates": 21,
+    "total": 24,
+    "ecommerce": 19,
+    "multiOut": 17
+  }
+}

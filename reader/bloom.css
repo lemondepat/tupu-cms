@@ -1,0 +1,141 @@
+.bloom-pair,
+.bloom-brief {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--soft);
+  border-radius: 22px;
+  padding: clamp(16px, 2vw, 28px);
+  gap: clamp(12px, 2vw, 28px);
+  align-items: center;
+}
+.bloom-pair figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.bloom-pair img,
+.bloom-brief > img {
+  width: 100%;
+  max-width: 335px;
+  display: block;
+  aspect-ratio: 720/880;
+  box-shadow: 0 5px 20px #17191718;
+  border-radius: 4px;
+  margin: auto;
+}
+.bloom-caption,
+.bloom-files,
+.bloom-files a,
+.bloom-assignment > div,
+.bloom-assignment span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.bloom-caption,
+.bloom-assignment > div {
+  justify-content: space-between;
+}
+.bloom-caption {
+  padding: 16px 0;
+}
+.bloom-files,
+.bloom-caption p,
+.bloom-assignment p,
+.bloom-assignment span {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.bloom-files {
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.bloom-files a {
+  color: var(--ink);
+}
+.bloom-files a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bloom-brief {
+  grid-template-columns: minmax(0, 1fr) minmax(275px, 1.15fr);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  margin-bottom: 15px;
+}
+.bloom-assignment > div {
+  margin-bottom: 8px;
+}
+.bloom-assignment h2 {
+  font-size: 22px;
+}
+.bloom-assignment ol {
+  padding: 0;
+  margin: 16px auto;
+}
+.bloom-assignment li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 13px;
+  font-size: 14px;
+}
+.bloom-assignment li p {
+  margin-top: 3px;
+}
+.bloom-assignment b,
+.bloom-assignment li button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--soft);
+  font-size: 12px;
+}
+.bloom-assignment li button {
+  margin-left: auto;
+  width: 31px;
+  height: 31px;
+  border-radius: 10px;
+}
+.bloom-assignment .done,
+.bloom-assignment li button:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.bloom-assignment .button {
+  margin: 0 0 10px;
+  width: 100%;
+}
+@media (max-width: 1080px) and (min-width: 851px), (max-width: 580px) {
+  .bloom-brief {
+    grid-template-columns: 1fr;
+  }
+  .bloom-brief > img {
+    display: none;
+  }
+  .bloom-files {
+    gap: 10px;
+  }
+  .bloom-files > span {
+    width: 100%;
+  }
+  .bloom-caption {
+    align-items: start;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .bloom-caption .button {
+    width: 100%;
+  }
+}

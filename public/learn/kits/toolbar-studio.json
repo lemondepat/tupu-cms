@@ -1,0 +1,37 @@
+[
+  {
+    "seconds": 0,
+    "title": "先选午后图",
+    "step": 1
+  },
+  {
+    "seconds": 11.23,
+    "title": "只留三项常用工具",
+    "step": 2
+  },
+  {
+    "seconds": 22.4,
+    "title": "换到落日图，找回裁剪",
+    "step": 3
+  },
+  {
+    "seconds": 33.74,
+    "title": "给猫咖裁一张方图",
+    "step": 4
+  },
+  {
+    "seconds": 43.27,
+    "title": "下载方图，保留草稿",
+    "step": 5
+  },
+  {
+    "seconds": 54.11,
+    "title": "把裁剪放回顶栏",
+    "step": 6
+  },
+  {
+    "seconds": 64.02,
+    "title": "恢复默认，下载横图",
+    "step": 7
+  }
+]

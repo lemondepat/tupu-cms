@@ -1,0 +1,131 @@
+.fms {
+  container: fms / inline-size;
+  min-width: 0;
+  color: var(--ink);
+  font:
+    400 13px/1.6 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei UI',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  letter-spacing: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 4px;
+}
+.fms > summary,
+.fms-line,
+.fms-line button,
+.fms-status,
+.fms-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fms > summary {
+  min-height: 44px;
+  list-style: none;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.fms > summary::-webkit-details-marker {
+  display: none;
+}
+.fms > summary svg:last-child {
+  margin-left: auto;
+}
+.fms[open] > summary svg:last-child {
+  transform: rotate(180deg);
+}
+.fms-editor {
+  color: var(--muted);
+}
+.fms-line,
+.fms-status {
+  justify-content: space-between;
+}
+.fms-line {
+  margin-top: 8px;
+  min-height: 40px;
+  color: var(--ink);
+}
+.fms .fms-line strong {
+  font-size: inherit;
+  font-weight: 600;
+}
+.fms-line button,
+.fms-status {
+  font-size: 12px;
+  color: var(--muted);
+}
+.fms-line button {
+  min-height: 40px;
+  gap: 4px;
+  white-space: nowrap;
+}
+.fms-line button:hover:not(:disabled) {
+  color: var(--ink);
+}
+.fms-preview {
+  width: 100%;
+  overflow: auto;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.fms-preview canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fms-zoom {
+  max-height: min(70vh, 700px);
+  border-radius: 4px;
+}
+.fms-zoom canvas {
+  width: 1160px;
+  max-width: none;
+}
+.fms textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  color: var(--ink);
+  font: inherit;
+}
+.fms-status {
+  margin: 4px 0 10px;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+.fms-status span:last-child {
+  white-space: nowrap;
+}
+.fms-actions {
+  flex-wrap: wrap;
+}
+.fms-actions .button {
+  min-height: 44px;
+}
+@container fms (max-width: 460px) {
+  .fms textarea {
+    font-size: 16px;
+  }
+}
+@container fms (max-width: 340px) {
+  .fms-actions .button {
+    width: 100%;
+  }
+  .fms-line {
+    font-size: 12px;
+  }
+  .fms textarea {
+    min-height: 100px;
+  }
+}

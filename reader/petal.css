@@ -1,0 +1,559 @@
+.petal {
+  container-type: inline-size;
+  min-width: 0;
+  background: var(--surface);
+  color: var(--ink);
+  padding: clamp(14px, 1.45vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  scroll-margin-top: calc(var(--bar-height) + 10px);
+}
+.petal[hidden],
+.petal [hidden] {
+  display: none !important;
+}
+.petal-gallery,
+.petal-work,
+.petal-part,
+.petal-part > div,
+.petal-pop > div,
+.petal-editor,
+.petal-note,
+.petal-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.petal-gallery > .button,
+.petal-note > .button,
+.petal-pop > div > .button,
+.petal-fields > button,
+.petal-part > div > .petal-text {
+  justify-self: start;
+}
+.petal-row,
+.petal-group,
+.petal-text,
+.petal-inline,
+.petal-editor label,
+.petal-artboard small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.petal-row {
+  justify-content: space-between;
+}
+.petal-text {
+  font-size: 13px;
+  color: var(--silver);
+  font-weight: 550;
+  gap: 5px;
+  min-height: 34px;
+  text-align: left;
+}
+.petal-text:hover,
+.petal-text[aria-pressed='true'] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.petal strong,
+.petal-pop strong {
+  font-size: 15px;
+  font-weight: 640;
+}
+.petal p,
+.petal-pop p {
+  line-height: 1.75;
+  color: var(--silver);
+  font-size: 14px;
+}
+.petal small,
+.petal-pop small {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.petal-tabs,
+.petal-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.petal-tabs {
+  background: var(--bg);
+  padding: 4px;
+  border-radius: 13px;
+  gap: 4px;
+}
+.petal-tabs button,
+.petal-strip button,
+.petal-group button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--muted);
+  min-height: 38px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+.petal-tabs span {
+  font-size: 11px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  background: var(--soft);
+}
+.petal-tabs [aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: 0 2px 6px #2426370d;
+}
+.petal-tabs [aria-pressed='true'] span {
+  color: var(--on-accent);
+  background: var(--ink);
+}
+.petal-tabs button:hover,
+.petal-group button:hover,
+.petal-strip button:hover {
+  color: var(--ink);
+}
+.petal-strip button {
+  padding: 6px;
+  background: var(--bg);
+  border-radius: 12px;
+}
+.petal-strip img {
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 7px;
+  background: #f2e4e0;
+}
+.petal-group {
+  gap: 5px;
+}
+.petal-group button {
+  border-color: var(--line);
+  padding: 5px 11px;
+  min-height: 35px;
+}
+.petal-group [aria-pressed='true'],
+.petal-strip [aria-pressed='true'] {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--bg);
+}
+.petal-hero {
+  display: grid;
+  place-items: center;
+  height: clamp(230px, 60cqw, 435px);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f1deda;
+}
+.petal-hero[data-paired='true'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 3cqw, 26px);
+  padding: clamp(8px, 2.2cqw, 20px);
+  height: clamp(160px, 48cqw, 370px);
+}
+.petal-hero[data-paired='true'] img:first-child {
+  width: auto;
+  border-radius: 3px;
+  filter: drop-shadow(0 6px 8px #26170a17);
+}
+.petal-hero[data-night='true'] {
+  background: #0d3430;
+}
+.petal-hero img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.petal-setup,
+.petal-stack,
+.petal-design {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(220px, 1fr);
+  gap: clamp(14px, 3cqw, 28px);
+  align-items: center;
+}
+.petal-artboard {
+  background: var(--bg);
+  border-radius: 14px;
+  display: grid;
+  align-self: stretch;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  padding: clamp(9px, 2cqw, 17px);
+  min-width: 0;
+}
+.petal-artboard img,
+.petal-artboard canvas {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 435px;
+  object-fit: contain;
+  border-radius: 3px;
+  box-shadow: var(--floating);
+}
+.petal-note {
+  align-content: center;
+  padding: 12px 0;
+}
+.petal-note h3 {
+  font-size: clamp(20px, 3.4cqw, 27px);
+  letter-spacing: -0.03em;
+}
+.petal-stack {
+  grid-template-columns: clamp(164px, 30%, 240px) minmax(0, 1fr);
+  gap: 12px;
+}
+.petal-layers {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.petal-layers strong {
+  margin: 0 0 6px 9px;
+  font-size: 13px;
+}
+.petal-layer {
+  display: flex;
+  align-items: center;
+  border-radius: 9px;
+  min-width: 0;
+}
+.petal-layer:hover,
+.petal-layer[data-on='true'] {
+  background: var(--soft);
+}
+.petal-layer[data-on='true'] {
+  font-weight: 650;
+}
+.petal-layer button {
+  min-height: 37px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 35px;
+  color: var(--silver);
+  font-size: 13px;
+}
+.petal-layer button:first-child {
+  flex: 1;
+  justify-content: flex-start;
+  padding-left: 9px;
+  min-width: 0;
+  color: var(--ink);
+}
+.petal-layer span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.petal-actions {
+  justify-content: flex-end;
+  gap: 10px;
+}
+.petal-actions .petal-text:first-child {
+  margin-right: auto;
+}
+.petal-tip {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 13px !important;
+  line-height: 1.7;
+}
+.petal-pop {
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0;
+  border: 0;
+  max-width: min(438px, 92vw);
+  border-radius: 20px;
+  width: 100%;
+  box-shadow: var(--floating);
+  max-height: 92dvh;
+}
+.petal-pop::backdrop {
+  background: #0d121990;
+  backdrop-filter: blur(5px);
+}
+.petal-pop > div {
+  padding: clamp(15px, 4vw, 26px);
+}
+.petal-pop .petal-row button[aria-label] {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--soft);
+}
+.petal-grid {
+  background-color: #f5f5f5;
+  background-image: conic-gradient(#e2e2e2 25%, transparent 0 50%, #e2e2e2 0 75%, transparent 0);
+  background-size: 22px 22px;
+}
+.petal-cut {
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.petal-cut img {
+  height: min(33vh, 265px);
+  object-fit: contain;
+}
+.petal-editor {
+  padding: 15px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  gap: 10px;
+}
+.petal-editor > label,
+.petal-inline {
+  font-size: 13px;
+  gap: 6px;
+  cursor: pointer;
+  flex-wrap: nowrap;
+  min-height: 28px;
+}
+.petal input {
+  accent-color: var(--ink);
+}
+.petal input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex: none;
+}
+.petal-editor textarea,
+.petal-fields input[type='text'] {
+  width: 100%;
+  border: 1px solid var(--line);
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  padding: 9px 12px;
+  resize: vertical;
+  border-radius: 10px;
+}
+.petal-editor p + p {
+  margin-top: 5px;
+}
+.petal-editor [role='status']:empty {
+  display: none;
+}
+.petal-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 50px minmax(0, 1fr);
+  align-items: center;
+}
+.petal-pair > div:not(.petal-wire) > div {
+  margin-top: 7px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  height: clamp(155px, 39cqw, 315px);
+}
+.petal-pair img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  min-height: 0;
+}
+.petal-pair > div:last-child > div {
+  background: var(--soft);
+}
+.petal-pair span {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.petal-wire,
+.petal-wire button {
+  display: grid;
+  place-items: center;
+}
+.petal-wire {
+  position: relative;
+  padding-top: 20px;
+  color: var(--silver);
+}
+.petal-wire::before {
+  position: absolute;
+  content: '';
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+}
+.petal-wire button {
+  position: relative;
+  background: var(--ink);
+  color: var(--surface);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+.petal-design {
+  grid-template-columns: minmax(0, 1.52fr) minmax(251px, 1fr);
+}
+.petal-design canvas {
+  touch-action: none;
+  cursor: grab;
+}
+.petal-design canvas:active {
+  cursor: grabbing;
+}
+.petal-fields {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  gap: 9px;
+}
+.petal-fields label {
+  font-size: 12px;
+  font-weight: 550;
+}
+.petal-fields label:not(.petal-inline) {
+  display: grid;
+  gap: 4px;
+}
+.petal-fields input[type='text'] {
+  font-size: 14px;
+  font-weight: 400;
+  padding: 7px 9px;
+}
+.petal-fields span {
+  display: flex;
+  justify-content: space-between;
+}
+.petal-fields b {
+  color: var(--muted);
+  font-weight: 400;
+}
+.petal-fields input[type='range'] {
+  margin: 0;
+  display: block;
+  width: 100%;
+}
+.petal-papers button {
+  font-size: 12px;
+  gap: 4px;
+  padding: 5px 8px;
+  flex: auto;
+}
+.petal-papers i {
+  width: 15px;
+  height: 15px;
+  border: 1px solid #0002;
+  border-radius: 50%;
+}
+.petal-tail {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+@container (max-width:570px) {
+  .petal-setup,
+  .petal-design,
+  .petal-stack {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .petal-stack .petal-artboard {
+    grid-row: 1;
+  }
+  .petal-stack .petal-artboard canvas,
+  .petal-setup .petal-artboard img {
+    max-height: min(35vh, 275px);
+  }
+  .petal-layers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px 8px;
+  }
+  .petal-layers strong {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .petal-layer {
+    border: 1px solid var(--line);
+  }
+  .petal-layer button:first-child {
+    padding-left: 6px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .petal-layer button:first-child svg {
+    display: none;
+  }
+  .petal-strip button {
+    flex-direction: column;
+    font-size: 12px;
+    padding: 6px 0;
+  }
+  .petal-note {
+    gap: 9px;
+    padding: 0;
+  }
+  .petal-editor {
+    padding: 10px;
+  }
+  .petal-tabs button {
+    flex-direction: column;
+    gap: 3px;
+    font-size: 12px;
+    padding-block: 6px;
+  }
+  .petal-tabs svg {
+    height: 19px;
+  }
+  .petal-tabs {
+    gap: 2px;
+  }
+  .petal-actions {
+    justify-content: space-between;
+  }
+  .petal-actions .button.main {
+    flex: auto;
+  }
+  .petal-tail {
+    gap: 3px;
+  }
+  .petal-pair {
+    grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+  }
+  .petal-pair small {
+    font-size: 11px;
+    display: block;
+    line-height: 1.6;
+    min-height: 36px;
+  }
+  .petal-fields input[type='text'],
+  .petal-editor textarea {
+    font-size: 16px;
+  }
+}

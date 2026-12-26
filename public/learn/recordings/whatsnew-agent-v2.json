@@ -1,0 +1,42 @@
+[
+  {
+    "seconds": 0,
+    "title": "同样的名字，为什么引用没生效？",
+    "step": 1
+  },
+  {
+    "seconds": 9.55,
+    "title": "打开灵感 Agent",
+    "step": 2
+  },
+  {
+    "seconds": 17.08,
+    "title": "分清模型档位和生成方式",
+    "step": 3
+  },
+  {
+    "seconds": 26.2,
+    "title": "先切换到手动确认",
+    "step": 4
+  },
+  {
+    "seconds": 35.75,
+    "title": "从标题查看历史对话",
+    "step": 5
+  },
+  {
+    "seconds": 45.72,
+    "title": "检查示范指令里的素材名",
+    "step": 6
+  },
+  {
+    "seconds": 53.93,
+    "title": "从候选列表选择海报",
+    "step": 7
+  },
+  {
+    "seconds": 62.49,
+    "title": "补齐横幅、开屏和交付顺序",
+    "step": 8
+  }
+]

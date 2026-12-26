@@ -1,0 +1,32 @@
+[
+  {
+    "seconds": 0,
+    "title": "记住现稿，打开版本历史",
+    "step": 1
+  },
+  {
+    "seconds": 9.8,
+    "title": "按时间展开记录",
+    "step": 2
+  },
+  {
+    "seconds": 19.1,
+    "title": "数清节点和连线",
+    "step": 3
+  },
+  {
+    "seconds": 29.79,
+    "title": "看清覆盖提示，点取消",
+    "step": 4
+  },
+  {
+    "seconds": 39.23,
+    "title": "恢复到新画布",
+    "step": 5
+  },
+  {
+    "seconds": 49.18,
+    "title": "回到原稿再核对",
+    "step": 6
+  }
+]

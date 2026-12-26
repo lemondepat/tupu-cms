@@ -1,0 +1,115 @@
+{
+  "kind": "collectionType",
+  "collectionName": "articles",
+  "info": {
+    "singularName": "article",
+    "pluralName": "articles",
+    "displayName": "文章",
+    "description": "维护教程、创作案例、提示词、更新、博客、帮助与常见问题"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "maxLength": 150,
+      "required": true
+    },
+    "section": {
+      "type": "enumeration",
+      "enum": [
+        "updates",
+        "blog",
+        "academy",
+        "help",
+        "faq",
+        "cases",
+        "prompts"
+      ],
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "summary": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "scenario": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "difficulty": {
+      "type": "enumeration",
+      "enum": [
+        "beginner",
+        "intermediate",
+        "professional"
+      ]
+    },
+    "prompt": {
+      "type": "text"
+    },
+    "cover": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "body": {
+      "type": "richtext",
+      "required": true
+    },
+    "video": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "videos"
+      ]
+    },
+    "videoUrl": {
+      "type": "string",
+      "maxLength": 2048,
+      "regex": "^https://[a-zA-Z0-9.-]+(?::[0-9]+)?/[^\\s<>\"]+$"
+    },
+    "chapters": {
+      "type": "customField",
+      "customField": "global::teaching-chapters"
+    },
+    "readerData": { "type": "customField", "customField": "global::reader-content" },
+    "demoVideo": { "type": "media", "multiple": false, "allowedTypes": ["videos"] },
+    "practiceTitle": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "practicePath": {
+      "type": "string",
+      "maxLength": 256,
+      "regex": "^/app/practice/[a-z0-9-]+/[a-z0-9-]+$"
+    },
+    "canvasPath": {
+      "type": "string",
+      "maxLength": 200,
+      "regex": "^/preview/[a-zA-Z0-9_-]+$"
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category.category"
+    },
+    "tags": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::tag.tag"
+    },
+    "relatedArticles": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::article.article"
+    }
+  }
+}

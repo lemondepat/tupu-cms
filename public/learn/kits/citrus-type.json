@@ -1,0 +1,47 @@
+[
+  {
+    "seconds": 0,
+    "title": "从一张照片开始",
+    "step": 1
+  },
+  {
+    "seconds": 12.7,
+    "title": "单独放一层标题",
+    "step": 2
+  },
+  {
+    "seconds": 25.11,
+    "title": "先把字看清",
+    "step": 3
+  },
+  {
+    "seconds": 38.32,
+    "title": "把标题移到瓶子左边",
+    "step": 4
+  },
+  {
+    "seconds": 53.78,
+    "title": "把英文和容量分开排",
+    "step": 5
+  },
+  {
+    "seconds": 70.39,
+    "title": "保留原片和第一稿",
+    "step": 6
+  },
+  {
+    "seconds": 82.36,
+    "title": "在同一稿上改标题",
+    "step": 7
+  },
+  {
+    "seconds": 94.99,
+    "title": "找回第一版",
+    "step": 8
+  },
+  {
+    "seconds": 107.37,
+    "title": "确认文字还可以改",
+    "step": 9
+  }
+]

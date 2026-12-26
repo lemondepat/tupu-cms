@@ -1,0 +1,227 @@
+.fc-photo,
+.fc-stage,
+.fc-detail {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg);
+  line-height: 0;
+}
+.fc-photo img,
+.fc-photo canvas {
+  display: block;
+  position: absolute;
+  max-width: none;
+  max-height: none;
+  height: auto;
+  width: 100%;
+  margin: 0;
+  border-radius: 0;
+}
+.fc-detail .tp-row {
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.fc-detail .fc-photo {
+  border-radius: 0;
+}
+.fc-presets,
+.fc-sizes,
+.fc-meters,
+.fc-desk,
+.fc-pair {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-width: 0;
+}
+.fc-presets button {
+  padding-inline: 0;
+}
+.fc-desk,
+.fc-pair {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+.fc-sizes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.fc-sizes label {
+  display: grid;
+  gap: 5px;
+  color: var(--silver);
+  font-size: 13px;
+}
+.fc-sizes input {
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--surface);
+  width: 100%;
+  padding: 9px 12px;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.fc-pair {
+  align-items: center;
+}
+.fc-pair small {
+  margin-top: 5px;
+}
+.fc-pipe {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.fc-pipe:before {
+  content: '';
+  background: var(--line);
+  width: 2px;
+  height: calc(100% + 28px);
+  position: absolute;
+}
+.fc-pipe button {
+  position: relative;
+}
+.fc-gap {
+  gap: 10px;
+}
+.fc-meters {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.fc-meters .tp-btn {
+  display: grid;
+  gap: 2px;
+  padding: 9px 0;
+  font-variant-numeric: tabular-nums;
+}
+.fc-meters .tp-btn span {
+  font-size: 12px;
+  color: var(--silver);
+}
+.fc-meters .tp-btn b {
+  font-size: 16px;
+  font-weight: 550;
+}
+.fc-blank {
+  aspect-ratio: 4/3;
+  display: grid;
+  place-content: center;
+  background: var(--bg);
+  text-align: center;
+  border-radius: 12px;
+  border: 1px dashed var(--line);
+  font-size: 14px;
+  color: var(--silver);
+}
+.fc-method {
+  border-block: 1px solid var(--line);
+  padding-block: 12px;
+}
+.fc-method summary {
+  font-weight: 550;
+  cursor: pointer;
+  line-height: 1.6;
+}
+.fc-method[open] summary,
+.fc-method p + p {
+  margin-bottom: 8px;
+}
+.fc-method p + p {
+  margin-top: 7px;
+}
+.fc-hist {
+  width: 100%;
+  height: 85px;
+  background: var(--bg);
+  border-radius: 10px;
+  display: flex;
+  align-items: end;
+  gap: 1px;
+  padding: 6px 10px;
+  margin-bottom: 8px;
+}
+.fc-hist i {
+  flex: 1;
+  background: var(--ink);
+  border-radius: 3px 3px 0 0;
+}
+.fc-scale {
+  border-radius: 5px;
+  height: 8px;
+  overflow: hidden;
+  background: var(--line);
+}
+.fc-scale i {
+  display: block;
+  background: var(--ink);
+  height: 100%;
+  border-radius: 5px;
+}
+.fc-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 6px 6px 9px;
+}
+.fc-panel .tp-seg button {
+  padding-inline: 6px;
+}
+.fc-panel textarea {
+  background: var(--surface);
+  padding: 12px 14px;
+  line-height: 1.8;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  resize: vertical;
+  color: var(--ink);
+  width: 100%;
+  font-size: 15px;
+}
+@container (min-width:540px) {
+  .fc-pair {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  .fc-pipe:before {
+    height: 2px;
+    width: calc(100% + 28px);
+  }
+}
+@container (min-width:660px) {
+  .fc-desk {
+    grid-template-columns: minmax(0, 1fr) clamp(249px, 36%, 320px);
+    gap: 20px;
+  }
+  .fc-press {
+    grid-template-columns: minmax(0, 1fr) 46%;
+  }
+}
+@container (max-width:370px) {
+  .fc-gap .tp-btn {
+    padding-inline: 8px;
+  }
+  .fc-detail .tp-row {
+    padding: 7px;
+  }
+  .fc-gap .fc-presets button,
+  .fc-gap .fc-meters button {
+    padding-inline: 1px;
+  }
+  .fc-meters .tp-btn b {
+    font-size: 14px;
+  }
+}
+
+.fc-method + .fc-method {
+  border-top: none;
+  margin-top: -14px;
+}

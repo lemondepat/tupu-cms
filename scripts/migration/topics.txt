@@ -1,0 +1,55 @@
+# 用户指南与首页问答
+认识产品和选择第一项任务 | studio-field-guide entry-start
+从官网进入 | entry-login entry-start
+进入设计空间并登录 | entry-login entry-signup-lab
+验证码、密码和注册 | entry-login entry-recovery entry-contacts
+直达应用和登录后返回 | entry-login
+创意工坊、设计师与公司 | market-studio market-personal-profile
+选模板、看价格和下单 | market-order market-favorites market-buyer-lab
+作品展厅、购买和回看 | market-collection-buy market-favorites
+查找和复用数字资产 | asset-library asset-search reuse-assets
+切换项目和查找画布 | entry-workspace switch-company
+个人菜单、主题及用量 | entry-profile entry-spending
+新建画布 | first-canvas
+工具栏、缩放与画布状态 | entry-editor toolbar-studio
+添加节点、素材和连线 | entry-nodes entry-chain-lab
+空画布、侧栏和 Agent 技能 | entry-agent agent-reference-check entry-agent-lab
+个人与团队的资产和权限 | entry-team company-projects missing-assets
+个人资料、绑定和套餐 | entry-profile entry-contacts entry-seats
+交付、演示和公开发布 | company-review-handoff market-publish-work market-publish-template
+问答 1 · 为什么要登录 | entry-login-gate
+问答 2 · 新用户怎样注册 | entry-invite
+问答 3 · 谁能进入灵感空间 | entry-market-access market-access
+问答 4 · 登录后空白 | entry-blank
+# 公司管理员指南
+管理员职责、角色、入口和导航 | company-access
+员工状态、角色与排障 | company-seats
+邀请入职 | company-invites company-welcome-lab
+团队管理 | company-teams company-seat-team
+按成员查找和交接画布 | company-content company-offboarding company-transfer-lab
+分析企业用量 | company-usage
+员工上限与团队预算 | company-budgets company-budget-lab
+席位、期限与公司充值 | company-seat-plan company-recharge
+账单和退回 | company-ledger company-ledger-lab
+公司资料与品牌 | company-identity company-showcase
+查询操作日志 | company-audit
+七项常用工作 | company-daily
+问答 1 · 控制台入口不见了 | company-no-console
+问答 2 · 如何入职、由谁付费 | company-join
+问答 3 · 邀请码的撤销 | company-stop-invite
+问答 4 · 公司充值金额规则 | company-amount
+问答 5 · 员工超出预算 | company-limit
+问答 6 · 日志保留及导出 | company-log-term
+# 旧站首页的 12 条视频主题
+创作 · 多图、3D 和视频 | speaker-in-a-living-room entry-views entry-turntable-lab
+复用 · 只重跑下游分支 | market-rerun market-rerun-lab
+智能体 · 引用素材和制作提案 | entry-agent agent-reference-check entry-agent-lab
+插件 · 选项和可见范围 | entry-plugin reuse-plugin entry-agent-lab
+作品 · 编排、样例和审核 | market-publish-work market-gallery-lab
+模板 · 指定输入输出并上架 | market-publish-template market-template-lab
+工作流 · 多人复用 | market-team-master company-design-brief
+资产传承 · 移交和离职 | company-offboarding company-transfer-lab
+企业展示 · 公司主页和案例 | company-showcase market-company-showcase
+实时分享 · 团队、客户和公开展示 | company-review-handoff client-review review-scope
+模板交易 · 下单到交付 | market-order market-buyer-lab market-earnings
+企业定制 · 确认服务范围 | enterprise-scope-check company-design-brief

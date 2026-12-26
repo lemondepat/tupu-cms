@@ -1,0 +1,47 @@
+[
+  {
+    "seconds": 0,
+    "title": "在原片上找调色",
+    "step": 1
+  },
+  {
+    "seconds": 15.41,
+    "title": "试试暖阳，再撤销",
+    "step": 2
+  },
+  {
+    "seconds": 27.89,
+    "title": "把墙面调回暖灰",
+    "step": 3
+  },
+  {
+    "seconds": 42.04,
+    "title": "给明暗两端留余地",
+    "step": 4
+  },
+  {
+    "seconds": 56.64,
+    "title": "按住对比看原图",
+    "step": 5
+  },
+  {
+    "seconds": 71.7,
+    "title": "下载整张图片",
+    "step": 6
+  },
+  {
+    "seconds": 87.48,
+    "title": "给自己留可编辑稿",
+    "step": 7
+  },
+  {
+    "seconds": 101.77,
+    "title": "检查新稿里的参数",
+    "step": 8
+  },
+  {
+    "seconds": 114.04,
+    "title": "先核对尺寸，再决定高清",
+    "step": 9
+  }
+]

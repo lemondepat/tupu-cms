@@ -1,0 +1,4 @@
+[mcp_servers.tupu_cms]
+url = "http://127.0.0.1:1337/mcp"
+http_headers_helper = """node -e "const fs=require('node:fs');const token=fs.readFileSync(require('node:os').homedir()+'/.config/tupu-cms/mcp-token','utf8').trim();process.stdout.write(JSON.stringify({Authorization:'Bearer '+token}))" """
+enabled_tools = ["list_article", "get_article", "create_article", "update_article", "list_category", "get_category", "list_tag", "get_tag"]

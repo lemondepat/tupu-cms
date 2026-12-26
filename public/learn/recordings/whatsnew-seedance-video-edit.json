@@ -1,0 +1,47 @@
+[
+  {
+    "seconds": 0,
+    "title": "先看原片和运镜",
+    "step": 1
+  },
+  {
+    "seconds": 15.03,
+    "title": "区分改视频和参考生成",
+    "step": 2
+  },
+  {
+    "seconds": 26.27,
+    "title": "选择合适的参考素材",
+    "step": 3
+  },
+  {
+    "seconds": 44,
+    "title": "从原片接出视频节点",
+    "step": 4
+  },
+  {
+    "seconds": 51.58,
+    "title": "把修改要求分成三段",
+    "step": 5
+  },
+  {
+    "seconds": 60.03,
+    "title": "填入示例提示词",
+    "step": 6
+  },
+  {
+    "seconds": 66.76,
+    "title": "检查模式并生成",
+    "step": 7
+  },
+  {
+    "seconds": 72.36,
+    "title": "对比原片和成片",
+    "step": 8
+  },
+  {
+    "seconds": 89.73,
+    "title": "回顾操作要点",
+    "step": 9
+  }
+]

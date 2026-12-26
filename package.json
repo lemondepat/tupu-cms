@@ -1,0 +1,52 @@
+{
+  "name": "tupu-cms",
+  "version": "0.1.0",
+  "private": true,
+  "description": "灵感图谱内容管理系统",
+  "scripts": {
+    "build": "npm run build:reader && STRAPI_TELEMETRY_DISABLED=true strapi build",
+    "develop": "STRAPI_TELEMETRY_DISABLED=true strapi develop",
+    "start": "STRAPI_TELEMETRY_DISABLED=true strapi start",
+    "test": "node --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p src/admin && tsc -p reader",
+    "test:live": "node --test tests/*.live.mjs",
+    "test:ui": "node --test tests/*.ui.mjs",
+    "sync:lessons": "node scripts/sync-lessons.mjs",
+    "build:reader": "node scripts/build-reader.mjs",
+    "predevelop": "npm run build:reader",
+    "review:content": "node scripts/review-content.mjs",
+    "review:practice": "node scripts/review-practice.mjs",
+    "sync:frames": "node scripts/sync-frames.mjs",
+    "sync:board": "node scripts/sync-board.mjs",
+    "sync:practice": "node scripts/sync-practice.mjs"
+  },
+  "dependencies": {
+    "@strapi/plugin-users-permissions": "5.67.0",
+    "@strapi/strapi": "5.67.0",
+    "jszip": "^3.10.2",
+    "lucide-react": "^1.94.0",
+    "markdown-it": "^15.1.1",
+    "mediabunny": "1.66.8",
+    "pg": "^8.16.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "^6.30.3",
+    "styled-components": "^6.1.19",
+    "three": "0.183.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@types/three": "0.183.1",
+    "ag-psd": "34.2.8",
+    "esbuild": "^0.28.1",
+    "sharp": "0.35.5",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22 <=26"
+  }
+}

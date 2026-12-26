@@ -1,0 +1,102 @@
+.tupu-reader-data {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--foreground);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.tupu-reader-data legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.tupu-reader-data .trd-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+}
+.tupu-reader-data > .trd-stack {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.tupu-reader-data .trd-pair {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+}
+.tupu-reader-data .trd-kind {
+  font-size: 13px;
+  font-weight: 600;
+}
+.tupu-reader-data p {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.tupu-reader-data > p { margin-top: 6px; }
+.tupu-reader-data .trd-list {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.tupu-reader-data details + details { border-top: 1px solid var(--border); }
+.tupu-reader-data summary {
+  cursor: pointer;
+  padding: 12px;
+  display: list-item;
+  list-style-position: inside;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  font-weight: 530;
+}
+.tupu-reader-data summary:hover,
+.tupu-reader-data details[open] > summary {
+  background: var(--muted);
+  border-radius: 9px;
+}
+.tupu-reader-data details > .trd-stack { padding: 12px; }
+.tupu-reader-data label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-width: 0;
+  gap: 5px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.tupu-reader-data :is(input, select, textarea) {
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  margin: 0;
+  padding: 8px 10px;
+  color: inherit;
+  background: var(--background);
+  border: 1px solid var(--input);
+  border-radius: 9px;
+}
+.tupu-reader-data textarea { resize: vertical; }
+.tupu-reader-data select { appearance: auto; text-overflow: ellipsis; }
+.tupu-reader-data :is(input, select, textarea):disabled { opacity: .68; cursor: default; }
+.tupu-reader-data :is(input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.tupu-reader-data em, .tupu-reader-data [role=alert] {
+  font-style: normal;
+  color: var(--destructive, #c44937);
+}
+.tupu-reader-data em { margin-inline-start: 6px; }

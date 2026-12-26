@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-56.28 -10.00 912.56 500.00" width="912.56" height="500"
+     fill="none" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">灵感图谱 无穷流光标志</title>
+  
+  <defs>
+    <mask id="chAll" x="-99" y="-99" width="299" height="299">
+      <rect x="-1000" y="-1000" width="2800" height="2500" fill="#fff" />
+      <path fill="none" stroke="#000" stroke-width="60" d="M466.18,143.71 A170,170 0 1,1 466.18,336.29 C406.62,249.63 393.38,230.37 333.82,143.71 A170,170 0 1,0 333.82,336.29 C393.38,249.63 406.62,230.37 466.18,143.71 Z" />
+      <path fill="none" stroke="#000" stroke-width="46" d="M92.24,305.90 A121.00,121.00 0 0,1 92.24,174.10 M707.76,174.10 A121.00,121.00 0 0,1 707.76,305.90" />
+    </mask>
+    <mask id="chOver" x="-99" y="-99" width="299" height="299">
+      <rect x="-1000" y="-1000" width="2800" height="2500" fill="#fff" />
+      <path fill="none" stroke="#000" stroke-width="60" d="M224.70,72.85 A170,170 0 0,1 333.82,143.71 C393.38,230.37 406.62,249.63 466.18,336.29 A170,170 0 0,0 575.30,407.15" />
+    </mask>
+  </defs>
+  <g transform="translate(0,0) scale(1)">
+    <g fill="none" transform="translate(800,0) scale(-1,1)">
+      <path mask="url(#chAll)" stroke="#f2f2f0" stroke-width="136" d="M466.18,143.71 A170,170 0 1,1 466.18,336.29 C406.62,249.63 393.38,230.37 333.82,143.71 A170,170 0 1,0 333.82,336.29 C393.38,249.63 406.62,230.37 466.18,143.71 Z" />
+      <path mask="url(#chAll)" stroke="#d8a94a" stroke-width="38"
+            stroke-dasharray="1620 574.18" stroke-dashoffset="-373.0106" d="M506.56,171.46 A121.00,121.00 0 1,1 506.56,308.54 C447.00,221.88 433.76,202.62 374.20,115.96 A219.00,219.00 0 1,0 374.20,364.04 C433.76,277.38 447.00,258.12 506.56,171.46 Z" />
+      <path mask="url(#chOver)" stroke="#f2f2f0" stroke-width="136" d="M280.00,93.52 A170,170 0 0,1 333.82,143.71 C393.38,230.37 406.62,249.63 466.18,336.29 A170,170 0 0,0 520.00,386.48" />
+      <path stroke="#d8a94a" stroke-width="38"
+            stroke-dasharray="1620 574.18" stroke-dashoffset="188.7394" d="M544.87,344.26 A121.00,121.00 0 0,1 506.56,308.54 C447.00,221.88 433.76,202.62 374.20,115.96 A219.00,219.00 0 0,0 304.87,51.30" />
+    </g>
+  </g>
+</svg>

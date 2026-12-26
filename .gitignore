@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.cache/
+.tmp/
+.strapi/
+.strapi-updater.json
+.env*
+.local/
+public/uploads/*
+!public/uploads/.gitkeep
+*.tsbuildinfo
+*.log
+.DS_Store
+public/reader/
