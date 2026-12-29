@@ -1,8 +1,11 @@
 import { secrets } from '../src/local';
+import { runtime } from '../src/runtime';
 
 export default {
-  host: '127.0.0.1',
-  port: 1340,
+  host: runtime.host,
+  port: runtime.port,
+  ...(runtime.publicUrl ? { url: runtime.publicUrl } : {}),
+  proxy: runtime.trustProxy,
   app: { keys: secrets.appKeys },
   mcp: { enabled: true },
   cron: { enabled: false },

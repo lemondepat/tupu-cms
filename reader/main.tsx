@@ -9,7 +9,7 @@ import {
   X,
   Menu,
 } from 'lucide-react';
-import { loadPortal, sections, readLocal, writeLocal, type Portal } from './data';
+import { appHref, isMainHost, loadPortal, navSections, sections, readLocal, writeLocal, type Portal } from './data';
 import { Find } from './Search';
 import { BOAT_MARK, WORDMARK_ASPECT, WORDMARK_BOAT_Y, WORDMARK_D_INK, WORDMARK_VB } from './logoWordmark';
 import { Library, Reading } from './Library';
@@ -64,12 +64,16 @@ function Header({ portal }: { portal?: Portal }) {
         <div className="wrap topbar-inner">
           <Wordmark />
           <nav aria-label="内容栏目" className={menu ? 'expanded' : ''}>
-            {sections.map(s => (
+            {navSections.map(s => (
               <a
                 href={s.path}
                 key={s.key}
                 aria-current={
-                  section === s || (section.key === 'faq' && s.key === 'help' && !menu) ? 'page' : undefined
+                  section === s ||
+                  (section.key === 'paths' && s.key === 'academy') ||
+                  (section.key === 'faq' && s.key === 'help')
+                    ? 'page'
+                    : undefined
                 }
               >
                 {s.title}
@@ -95,7 +99,7 @@ function Header({ portal }: { portal?: Portal }) {
             </button>
             <a
               className="button main enter"
-              href="https://tupu.design/app"
+              href={appHref('/app')}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -131,6 +135,15 @@ function Reader() {
   const current = slug && portal?.articles.find(a => a.slug === slug && a.section === section.key);
   useEffect(() => {
     document.title = (current ? current.title : section.title) + ' · 灵感图谱';
+    if (isMainHost()) {
+      let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+      if (!link) {
+        link = document.createElement('link');
+        link.rel = 'canonical';
+        document.head.append(link);
+      }
+      link.href = 'https://tupu.design' + location.pathname;
+    }
     if (current && location.hash.startsWith('#step-')) {
       document.getElementById(location.hash.slice(1))?.scrollIntoView();
     }
@@ -162,7 +175,7 @@ function Reader() {
         <Wordmark />
         <span>灵感图谱</span>
         <a href="/faq">常见问题</a>
-        <a href="https://tupu.design/" target="_blank" rel="noopener noreferrer">
+        <a href={appHref('/')} target="_blank" rel="noopener noreferrer">
           访问官网 <ArrowRight size={15} />
         </a>
       </footer>

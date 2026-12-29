@@ -1,5 +1,6 @@
 import { secrets } from '../src/local';
 import { previewLink } from '../src/preview-link';
+import { runtime } from '../src/runtime';
 
 export default {
   auth: { secret: secrets.adminSecret },
@@ -10,7 +11,7 @@ export default {
   preview: {
     enabled: true,
     config: {
-      allowedOrigins: ["'self'"],
+      allowedOrigins: ["'self'", ...(runtime.readerPublicUrl ? [runtime.readerPublicUrl] : [])],
       async handler(uid: string, { documentId, status }: { documentId: string; status?: string }) {
         if (uid !== 'api::article.article' || !documentId) return;
         const ctx = strapi.requestContext.get();
@@ -23,7 +24,8 @@ export default {
           const route = article.section === 'updates' ? 'changelog'
             : article.section === 'academy' && article.readerData?.kind === 'path' ? 'paths'
             : article.section;
-          return ctx.origin + '/' + route + '/' + encodeURIComponent(article.slug);
+          const origin = runtime.readerPublicUrl || ctx.origin;
+          return origin + '/' + route + '/' + encodeURIComponent(article.slug);
         }
         return ctx.origin + previewLink(documentId);
       },

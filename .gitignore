@@ -6,6 +6,7 @@ build/
 .strapi/
 .strapi-updater.json
 .env*
+!.env.example
 .local/
 public/uploads/*
 !public/uploads/.gitkeep

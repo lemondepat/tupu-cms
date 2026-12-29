@@ -52,10 +52,33 @@ export function httpsUrl(value: unknown) {
   }
 }
 
-export function upload(value: unknown) {
+function defaultUploadOrigins(env: NodeJS.ProcessEnv = process.env) {
+  const origins = new Set(['http://localhost:1340', 'http://127.0.0.1:1340']);
+  const candidates = [
+    ...(env.CMS_UPLOAD_ORIGINS || '').split(','),
+    env.PUBLIC_URL || '',
+    env.READER_PUBLIC_URL || '',
+    ...(env.CMS_ADMIN_HOSTS || '').split(',').map(h => (h.trim() ? `https://${h.trim()}` : '')),
+    env.RAILWAY_PUBLIC_DOMAIN ? `https://${env.RAILWAY_PUBLIC_DOMAIN.trim()}` : '',
+  ];
+  for (const item of candidates) {
+    const raw = item.trim();
+    if (!raw) continue;
+    try { origins.add(new URL(raw).origin); } catch { /* ignore invalid env origin */ }
+  }
+  return [...origins];
+}
+
+export function upload(value: unknown, allowedOrigins: readonly string[] = defaultUploadOrigins()) {
   if (typeof value !== 'string') return '';
-  // Strapi 的富文本编辑器把媒体库插图写成本机绝对地址。
-  const path = value.replace(/^http:\/\/(?:localhost|127\.0\.0\.1):1340(?=\/uploads\/)/, '');
+  // Strapi 的富文本编辑器会把媒体库插图写成带站点源地址的绝对路径。
+  let path = value;
+  for (const origin of allowedOrigins) {
+    if (path.startsWith(origin + '/uploads/')) {
+      path = path.slice(origin.length);
+      break;
+    }
+  }
   if (!path.startsWith('/uploads/')) return '';
   try {
     const file = decodeURIComponent(path.slice('/uploads/'.length));

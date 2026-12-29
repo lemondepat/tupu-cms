@@ -8,6 +8,7 @@ export const sections = [
   { key: 'help', path: '/help', title: '帮助中心' },
   { key: 'faq', path: '/faq', title: '常见问题' },
 ] as const;
+export const navSections = sections.filter(s => s.key !== 'paths' && s.key !== 'faq');
 export type Section = typeof sections[number];
 type ArticleRow = {
   demoVideo?: string;
@@ -49,7 +50,7 @@ export function buildPortal(rows: ArticleRow[]): Portal {
     const section = row.section === 'academy' && data?.kind === 'path' ? 'paths' : row.section;
     const page = sections.find(s => s.key === section);
     if (!page) continue;
-    const group = field(data?.group) || field(data?.type) || row.category || row.scenario;
+    const group = row.category || field(data?.group) || field(data?.type) || row.scenario;
     const search = [
       page.title, row.title, group, row.scenario, row.summary, row.bodyText, row.prompt, field(data?.keywords),
       ...(row.tags || []), ...records(data?.steps).map(step => field(step.title) + ' ' + field(step.body)),
@@ -82,4 +83,16 @@ export function readLocal(key: string, initial: boolean) {
 export function writeLocal(key: string, value: boolean) {
   try { localStorage.setItem('tupu-reader:' + key, String(value)); }
   catch { /* Preferences are optional when storage is unavailable. */ }
+}
+
+const mainHosts = new Set(['tupu.design', 'tupudesign.cn']);
+
+export function appHref(path: string) {
+  const host = typeof location === 'object' ? location.hostname.toLowerCase() : '';
+  return mainHosts.has(host) ? path : 'https://tupu.design' + path;
+}
+
+export function isMainHost() {
+  const host = typeof location === 'object' ? location.hostname.toLowerCase() : '';
+  return mainHosts.has(host);
 }

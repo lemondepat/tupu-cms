@@ -1,8 +1,14 @@
 import type { Core } from '@strapi/strapi';
 import { tools } from '../access';
+import { isAdminAllowed, isAdminPath, isHealthPath, isHostAllowed, runtime } from '../runtime';
 
 const middleware: Core.MiddlewareFactory = () => async (ctx, next) => {
-  if (!['127.0.0.1:1340', 'localhost:1340'].includes(ctx.host)) return ctx.forbidden();
+  if (isHealthPath(ctx.path, ctx.method)) {
+    await next();
+    return;
+  }
+  if (!isHostAllowed(ctx.host, runtime)) return ctx.forbidden();
+  if (isAdminPath(ctx.path) && !isAdminAllowed(ctx.host, runtime)) return ctx.notFound();
   if (ctx.method === 'POST' && /^\/mcp\/?$/i.test(ctx.path)) {
     const messages = [ctx.request.body].flat();
     for (const message of messages) {

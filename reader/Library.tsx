@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Plus } from 'lucide-react';
-import { field, matches, sections, type Article, type Portal, type Section } from './data';
+import { appHref, field, matches, sections, type Article, type Portal, type Section } from './data';
 import { BOAT_MARK } from './logoWordmark';
 import { Learning, Prompt } from './Learning';
 
@@ -35,6 +35,7 @@ export function Library({ portal, section }: Props) {
   const params = new URLSearchParams(location.search);
   const [query, search] = useState(params.get('q') || '');
   const [group, choose] = useState('');
+  const learning = section.key === 'academy' || section.key === 'paths';
   const support = section.key === 'help' || section.key === 'faq';
   const articles = portal.articles.filter(a => a.section === section.key);
   if (section.key === 'paths') articles.sort((a,b) => pathOrder(a) - pathOrder(b));
@@ -50,6 +51,15 @@ export function Library({ portal, section }: Props) {
         {articles.length > 0 && <input type="search" placeholder={'搜索' + labels[section.key]}
           aria-label={'搜索' + labels[section.key]} value={query} onChange={e => search(e.currentTarget.value)} />}
       </div>
+      {learning && (
+        <nav className="library-tabs" aria-label="学院内容">
+          {sections.filter(s => s.key === 'academy' || s.key === 'paths').map(s => (
+            <a key={s.key} href={s.path} aria-current={s === section ? 'page' : undefined}>
+              {s.key === 'academy' ? '全部课程' : s.title}
+            </a>
+          ))}
+        </nav>
+      )}
       {support && (
         <nav className="library-tabs" aria-label="帮助内容">
           {sections.filter(s => s.key === 'help' || s.key === 'faq').map(s => (
@@ -160,9 +170,9 @@ export function Reading({ article: a, section, portal }: Props & { article: Arti
     {a.demoVideo && a.demoVideo !== a.video && <video controls src={a.demoVideo} preload="none" playsInline />}
     <Learning article={a} portal={portal} />
     {field(a.readerData?.assignment) && <p className="task">{field(a.readerData?.assignment)}</p>}
-    {a.practicePath && <a href={'https://tupu.design' + a.practicePath} className="button main">
+    {a.practicePath && <a href={appHref(a.practicePath)} className="button main">
       {a.practiceTitle || '开始练习'}<ArrowUpRight size={16} /></a>}
-    {a.canvasPath && <a href={'https://tupu.design' + a.canvasPath} className="button subtle">查看画布<ArrowUpRight size={16} /></a>}
+    {a.canvasPath && <a href={appHref(a.canvasPath)} className="button subtle">查看画布<ArrowUpRight size={16} /></a>}
     <Related article={a} portal={portal} />
   </article>;
 }
