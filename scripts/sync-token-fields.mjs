@@ -4,7 +4,7 @@ import { base, dir, login } from './admin.mjs';
 import { withTeachingFields } from './token-fields.mjs';
 
 // 限本机。仅使用与本机令牌文件完全匹配的记录，不重签密钥或续期。
-if (base !== 'http://127.0.0.1:1337') throw Error('仅支持本机 CMS。');
+if (base !== 'http://127.0.0.1:1340') throw Error('仅支持本机 CMS。');
 const key = readFileSync(join(dir, 'mcp-token'), 'utf8').trim();
 if (!key) throw Error('本机草稿令牌为空。');
 const admin = await login();

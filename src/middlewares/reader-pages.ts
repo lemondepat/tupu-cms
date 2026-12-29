@@ -4,11 +4,13 @@ import { lstat, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const page = /^\/(?:academy|paths|cases|prompts|changelog|blog|help|faq)(?:\/[a-zA-Z0-9._~-]+)?\/?$/;
-const lessonMedia = /^\/learn\/(?:(?:media|recordings)\/[a-zA-Z0-9_-]+\.mp4|audio\/[a-z0-9-]+\/[a-z0-9-]+\.mp3|kits\/[a-z0-9-]+\.(?:mp3|mp4))$/;
+const mediaPath = /^\/uploads\/[a-zA-Z0-9_~-][a-zA-Z0-9._~-]*\.(mp4|mov|webm)$/i;
+const mediaTypes = new Map([['mp4', 'video/mp4'], ['mov', 'video/quicktime'], ['webm', 'video/webm']]);
 
 const readerPages: Core.MiddlewareFactory = (_options, { strapi }) => async (ctx, next) => {
   if (ctx.method !== 'GET' && ctx.method !== 'HEAD') return next();
-  if (lessonMedia.test(ctx.path)) {
+  const media = mediaPath.exec(ctx.path);
+  if (media) {
     ctx.set('Accept-Ranges', 'bytes');
     // Browsers seek with a single byte range. Leave full and multipart requests to Strapi.
     const range = /^bytes=(\d*)-(\d*)$/i.exec(ctx.get('Range'));
@@ -31,7 +33,7 @@ const readerPages: Core.MiddlewareFactory = (_options, { strapi }) => async (ctx
       return;
     }
     ctx.status = 206;
-    ctx.type = ctx.path.endsWith('.mp4') ? 'video/mp4' : 'audio/mpeg';
+    ctx.type = mediaTypes.get(media[1].toLowerCase());
     ctx.set('Content-Range', `bytes ${start}-${end}/${size}`);
     ctx.set('Last-Modified', modified);
     ctx.length = end - start + 1;

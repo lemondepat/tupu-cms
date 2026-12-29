@@ -30,10 +30,6 @@
   gap: 12px;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
 }
-.tupu-reader-data .trd-kind {
-  font-size: 13px;
-  font-weight: 600;
-}
 .tupu-reader-data p {
   color: var(--muted-foreground);
   font-size: 12px;
@@ -100,3 +96,24 @@
   color: var(--destructive, #c44937);
 }
 .tupu-reader-data em { margin-inline-start: 6px; }
+.tupu-reader-data .trd-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+.tupu-reader-data .trd-line > :first-child { flex: 1 1 220px; }
+.tupu-reader-data button {
+  cursor: pointer;
+  justify-self: start;
+  background: var(--muted);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  min-height: 40px;
+  border-radius: 10px;
+}
+.tupu-reader-data button:focus-visible { outline: 2px solid var(--ring); }
+.tupu-reader-data button:disabled { opacity: .58; cursor: default; }

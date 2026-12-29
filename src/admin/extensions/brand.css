@@ -72,21 +72,6 @@
   }
 }
 
-.tupu-course { min-width: 0; width: 100%; color: var(--foreground) }
-.tupu-course select {
-  display: block; width: 100%; min-height: 40px; text-overflow: ellipsis;
-  color: inherit; background: var(--background); font: inherit; font-size: 14px;
-  padding: 0 8px; border: 1px solid var(--input); border-radius: 10px;
-}
-.tupu-course :is(select,a):focus-visible { outline: 2px solid var(--ring); outline-offset: 2px }
-.tupu-course a {
-  display: block; width: fit-content; padding: 6px 0; color: inherit;
-  font-size: 13px; line-height: 1.5; font-weight: 600;
-}
-.tupu-course a:hover { text-decoration: underline; text-underline-offset: 3px }
-.tupu-course > a + .tupu-topic { margin-top: 6px }
-.tupu-course p { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted-foreground) }
-@media (pointer: coarse) { .tupu-course :is(select,a) { min-height: 44px } }
 .tupu-section { font-size: 14px; color: var(--foreground); white-space: nowrap }
 
 .tupu-chapters {

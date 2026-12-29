@@ -24,9 +24,9 @@ test('只允许令牌写文章草稿，丢弃、删除、发布、撤回和未�
     assert.equal(allowTokenAction(article,action,'draft'),false);
 });
 test('预览同屏展示视频与互动课程，链接限定在主站，正文不执行 HTML', () => {
-  const html = renderPreview({title:'<script>bad()</script>',body:'## 试一试\n\n[链接](javascript:bad)',practicePath:'/app/practice/tupu-whats-new/whatsnew-seedance-video-edit', video:{url:'/uploads/test.mp4'}, videoUrl:'https://example.com/remote.mp4'});
+  const html = renderPreview({title:'<script>bad()</script>',body:'## 试一试\n\n[链接](javascript:bad)',practicePath:'/app/practice/group/course', video:{url:'/uploads/test.mp4'}, videoUrl:'https://example.com/remote.mp4'});
   assert.match(html, /<video [^>]*src="\/uploads\/test.mp4"/);
-  assert.match(html, /href="https:\/\/tupu.design\/app\/practice\/tupu-whats-new\/whatsnew-seedance-video-edit"/);
+  assert.match(html, /href="https:\/\/tupu.design\/app\/practice\/group\/course"/);
   assert.match(html, /<h2>试一试/);
   assert.doesNotMatch(html, /<script|href="javascript:|example.com/);
   const invalid = renderPreview({ practicePath:'//example.com', canvasPath:'/review/123',videoUrl:'javascript:alert(1)',cover:{url:'/uploads/%2e%2e%2fsecret'} });
@@ -34,19 +34,11 @@ test('预览同屏展示视频与互动课程，链接限定在主站，正文�
 });
 test('富文本媒体库插图支持两个本机域名，拒绝外站与目录跳转', () => {
   for (const host of ['localhost', '127.0.0.1']) {
-    const html = renderPreview({body:'![画布](http://' + host + ':1337/uploads/canvas.jpg)'});
+    const html = renderPreview({body:'![画布](http://' + host + ':1340/uploads/canvas.jpg)'});
     assert.match(html, /<img loading="lazy" src="\/uploads\/canvas.jpg" alt="画布">/);
   }
   assert.doesNotMatch(renderPreview({ body:'![画布](https://outside.example/uploads/a.jpg)' }), /<img /);
 });
-test('课程选择器提供主站单课路径，包含演示片对应的跟练', () => {
-  const groups = JSON.parse(readFileSync(new URL('../src/admin/extensions/lessons.json', import.meta.url)));
-  const paths = groups.flatMap(group => group.lessons.map(l => l.path));
-  assert.equal(new Set(paths).size, paths.length);
-  assert.ok(paths.includes('/app/practice/tupu-whats-new/whatsnew-seedance-video-edit'));
-  for (const path of paths) assert.match(path, /^\/app\/practice\/[a-z0-9-]+\/[a-z0-9-]+$/);
-});
-
 test('草稿预览显示中文栏目、场景、难度、章节和可复制提示词，均按纯文本转义', () => {
   const html = renderPreview({
     section: 'cases', scenario: '海报 <img>', difficulty: 'intermediate',
@@ -61,7 +53,7 @@ test('草稿预览显示中文栏目、场景、难度、章节和可复制提�
   assert.match(html, /跟练第 2 步/);
   assert.match(html, /第一行\n&lt;\/pre&gt;/);
   assert.doesNotMatch(html, /<script>|<img>/);
-  assert.match(renderPreview({section:'prompts'}), /提示词资源/);
+  assert.match(renderPreview({section:'prompts'}), /提示词库/);
 });
 
 test('章节允许小数秒，清除多余键，拒绝无效数组、负时间、空白标题和无效步骤', () => {

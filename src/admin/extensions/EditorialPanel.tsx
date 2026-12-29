@@ -1,11 +1,12 @@
 import { useDocumentRBAC, useForm } from '@strapi/strapi/admin';
 import type { EditViewContext, PanelComponent } from '@strapi/content-manager/strapi-admin';
 import { ArrowUpRight, CircleCheck, CircleAlert, Lightbulb } from 'lucide-react';
-import { fields, text, slugSafe, notesFor, type Values, type Name } from './editorial';
+import { fields, text, slugSafe, sectionKey, notesFor, type Values, type Name } from './editorial';
 const routes = new Map([
   ['updates', '/changelog'],
   ['blog', '/blog'],
   ['academy', '/academy'],
+  ['paths', '/paths'],
   ['help', '/help'],
   ['faq', '/faq'],
   ['cases', '/cases'],
@@ -24,7 +25,9 @@ function EditorialChecks({ document, documentId, activeTab }: EditViewContext) {
   const notes = notesFor(visible, 'category' in visible ? document?.category : undefined);
   // 始终从已保存的版本取链接。若草稿已修改，必须切换到已发布标签才能确定公开网址。
   const published = document?.status === 'published' || (activeTab === 'published' && document?.publishedAt);
-  const path = published && 'section' in visible ? routes.get(text(document?.section)) : undefined;
+  const path = published && 'section' in visible
+    ? routes.get(sectionKey(document?.section, 'readerData' in visible ? document?.readerData : undefined))
+    : undefined;
   const slug = published && 'slug' in visible ? text(document?.slug) : '';
   const href = path && slugSafe(slug) ? path + '/' + encodeURIComponent(slug) : '';
   const icons = { ok: CircleCheck, check: CircleAlert, tip: Lightbulb };
@@ -44,7 +47,7 @@ function EditorialChecks({ document, documentId, activeTab }: EditViewContext) {
           </p>
         );
       })}
-      <small>仅核对可见字段。建议项可留空，发布前请人工预览。</small>
+      <small>仅核对可见字段。建议项可留空。</small>
     </div>
   );
 }

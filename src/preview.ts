@@ -2,7 +2,7 @@ import MarkdownIt from 'markdown-it';
 
 const sections = new Map([
   ['updates', '产品动态'], ['blog', '官方博客'], ['academy', '教程学院'],
-  ['help', '帮助中心'], ['faq', '常见问题'], ['cases', '创作案例'], ['prompts', '提示词资源'],
+  ['help', '帮助中心'], ['faq', '常见问题'], ['cases', '创作案例'], ['prompts', '提示词库'],
 ]);
 const levels = new Map([['beginner','初级'], ['intermediate','进阶'], ['professional','专业']]);
 type Chapter = { seconds: number; title: string; step?: number };
@@ -55,7 +55,7 @@ export function httpsUrl(value: unknown) {
 export function upload(value: unknown) {
   if (typeof value !== 'string') return '';
   // Strapi 的富文本编辑器把媒体库插图写成本机绝对地址。
-  const path = value.replace(/^http:\/\/(?:localhost|127\.0\.0\.1):1337(?=\/uploads\/)/, '');
+  const path = value.replace(/^http:\/\/(?:localhost|127\.0\.0\.1):1340(?=\/uploads\/)/, '');
   if (!path.startsWith('/uploads/')) return '';
   try {
     const file = decodeURIComponent(path.slice('/uploads/'.length));
@@ -67,155 +67,18 @@ export function upload(value: unknown) {
 }
 
 // 正文禁用原始 HTML。外链只在读者点击后打开，插图仅从本地媒体库加载。
-const exercises = {
-  toolbar: [
-    ['/academy/course-whatsnew-toolbar-custom?drill=1', '练习图片工具栏'],
-    ['/academy/course-whatsnew-toolbar-custom?drill=1&barfilm=1', '看普通画布裁图'],
-    ['/academy/course-whatsnew-toolbar-custom?drill=1&step=7', '交一张菜单方图'],
-  ],
-  cat: [
-    ['/academy/course-basics-image-i2i?drill=1','练习橘猫换光'],
-    ['/academy/course-basics-image-i2i?drill=1&catfilm=1','看猫咖实录'],
-    ['/learn/image-editor/?project=cat','校对橱窗图'],
-  ],
-  facade: [
-    ['/academy/course-design-color-hd?drill=1','试调色和验尺寸'],
-    ['/academy/course-design-color-hd?drill=1&gradefilm=1','看调色实录'],
-    ['/learn/image-editor/?project=facade','打开建筑编辑器'],
-  ],
-  table: [
-    ['/academy/course-design-inpaint-refine?drill=1','试圈水瓶和长影'],
-    ['/academy/course-design-inpaint-refine?drill=1&boardfilm=1','看画板实录'],
-    ['/learn/sketch-board/?sheet=table','打开早餐画板'],
-  ],
-  citrus:[
-    ['/academy/course-design-poster-layout?drill=1','试排香水海报'],
-    ['/academy/course-design-poster-layout?drill=1&typefilm=1','看白底实录'],
-    ['/learn/image-editor/?project=citrus','打开香水编辑器'],
-  ],
-  depth: [
-    ['/academy/course-design-image-layers?drill=1','试做图文穿插'],
-    ['/academy/course-design-image-layers?drill=1&studio=1','看编辑实录'],
-    ['/learn/image-editor/?project=depth','打开音箱编辑器'],
-  ],
-  frames: [
-    ['/academy/course-basics-video-frames?drill=1','试做首尾帧'],
-    ['/academy/course-basics-video-frames?drill=1&step=15','打开提帧台'],
-    ['/academy/course-basics-video-frames?drill=1&extract=1','看下一镜演示'],
-  ],
-  sketch: [['/academy/course-design-sketch-board?drill=1','试做台灯草图'],['/learn/sketch-board/','打开本机画板']],
-  split: [['/academy/course-whatsnew-layer-split?drill=1','试做海报分层'],['/academy/course-whatsnew-layer-split?drill=1&step=9','试做邀请卡']],
-  alpha: [['/academy/course-whatsnew-transparent-png?drill=1','试做透明素材'],['/academy/course-whatsnew-transparent-png?drill=1&inspect=1','检查透明度']],
-  recovery:[['/academy/canvas-recovery','试做找回旧稿'],['/academy/canvas-recovery?watch=1','看找回旧稿实录'],['/academy/canvas-recovery?drill=1&case=compare','制作两版对照图']],
-  assets:[['/academy/asset-library','试做跨画布取图'],['/academy/asset-library?watch=1','看数字资产实录'],['/academy/asset-library?drill=1&poster=1','排版周末海报']],
-  welcome:[['/academy/first-canvas','试做第一张画布'],['/academy/first-canvas?watch=1','看新手实录']],
-  review:[['/academy/client-review','试做客户演示'],['/academy/client-review?watch=guest','看客户视角']],
-  proof: [
-    ['/academy/course-basics-prompt-models?drill=1','试做香水选稿'],
-    ['/academy/course-basics-prompt-models?drill=1&gallery=1','看历史选稿演示'],
-  ],
-  pitch: [['/academy/course-basics-inspire-agent?drill=1','试做音箱提案']],
-  agent: [['/academy/course-whatsnew-agent-v2?drill=1','试查素材引用']],
-  voice: [['/academy/course-basics-video-edit-audio?drill=1','试做短片配音']],
-  dusk: [['/academy/dusk-product-series','打开本机套图练习']],
-  bloom: [['/learn/image-editor/','打开本机编辑器']],
-  speaker: [
-    ['/academy/course-basics-multi-ref?drill=1','练习参考图分工'],
-    ['/learn/image-editor/?project=speaker','试做音箱海报'],
-  ],
-  lamp: [['/academy/course-whatsnew-3d-parts-recolor?drill=1','试做台灯配色']],
-};
-const localExercises = new Set([
-  ...Array.from({length:6},(_,i)=>'/academy/canvas-recovery?drill=1&step='+(i+1)),
-  ...Array.from({length:6},(_,i)=>'/academy/canvas-recovery?watch=1&step='+(i+1)),
-  ...['node','canvas','busy','late'].map(c=>'/academy/canvas-recovery?drill=1&case='+c),
-  ...Array.from({length:6},(_,i)=>'/academy/asset-library?drill=1&step='+(i+1)),
-  ...Array.from({length:6},(_,i)=>'/academy/asset-library?watch=1&step='+(i+1)),
-  '/academy/asset-library?drill=1&past=1',
-  '/academy/asset-library?drill=1&find=1',
-  ...Array.from({length:6},(_,i)=>'/academy/first-canvas?drill=1&step='+(i+1)),
-  ...Array.from({length:6},(_,i)=>'/academy/first-canvas?watch=1&step='+(i+1)),
-  '/academy/first-canvas?drill=1&folder=1',
-  '/academy/first-canvas?drill=1&pair=1',
-  '/academy/first-canvas?drill=1&twins=1',
-  ...Array.from({length:7},(_,i)=>'/academy/course-whatsnew-toolbar-custom?drill=1&step='+(i+1)),
-  ...Array.from({length:7},(_,i)=>'/academy/course-whatsnew-toolbar-custom?drill=1&barfilm=1&chapter='+(i+1)),
-  ...Array.from({length:18},(_,i)=>'/academy/course-basics-image-i2i?drill=1&step='+(i+1)),
-  ...Array.from({length:9},(_,i)=>'/academy/course-basics-image-i2i?drill=1&catfilm=1&chapter='+(i+1)),
-  '/learn/image-editor/?project=cat&time=day',
-  '/learn/image-editor/?project=cat&time=night',
-  ...Array.from({length:14},(_,i)=>'/academy/course-design-color-hd?drill=1&step='+(i+1)),
-  ...Array.from({length:9},(_,i)=>'/academy/course-design-color-hd?drill=1&gradefilm=1&chapter='+(i+1)),
-  ...Object.values(exercises).flat().map(([url])=>url),
-  ...Array.from({length:14},(_,i)=>'/academy/course-design-inpaint-refine?drill=1&step='+(i+1)),
-  ...Array.from({length:9},(_,i)=>'/academy/course-design-inpaint-refine?drill=1&boardfilm=1&chapter='+(i+1)),
-  ...[5,7,10,11,12,13,14].map(n=>'/academy/course-design-poster-layout?drill=1&step='+n),
-  ...[6,7,8,9].map(n=>'/academy/course-design-poster-layout?drill=1&typefilm=1&chapter='+n),
-  ...[6,8,9,11,13].map(n=>'/academy/course-design-image-layers?drill=1&step='+n),
-  '/academy/course-basics-video-frames?drill=1&step=6',
-  '/academy/course-basics-video-frames?drill=1&step=10',
-  '/academy/course-basics-video-frames?drill=1&step=12',
-  '/learn/sketch-board/?sheet=trace',
-  '/learn/sketch-board/?sheet=blank',
-  '/learn/sketch-board/?sheet=photo',
-]);
-function exerciseLinks(article: any, course:string){
-  const choices = new Map([
-    ['/app/practice/tupu-whats-new/whatsnew-toolbar-custom', exercises.toolbar],
-    ['/app/practice/tupu-basics/basics-image-i2i',exercises.cat],
-    ['/app/practice/tupu-commercial-design/design-color-hd',exercises.facade],
-    ['/app/practice/tupu-commercial-design/design-inpaint-refine',exercises.table],
-    ['/app/practice/tupu-commercial-design/design-poster-layout',exercises.citrus],
-    ['/app/practice/tupu-commercial-design/design-image-layers',exercises.depth],
-    ['/app/practice/tupu-basics/basics-video-frames',exercises.frames],
-    ['/app/practice/tupu-commercial-design/design-sketch-board',exercises.sketch],
-    ['/app/practice/tupu-whats-new/whatsnew-layer-split',exercises.split],
-    ['/app/practice/tupu-whats-new/whatsnew-transparent-png',exercises.alpha],
-    ['/app/practice/tupu-basics/basics-prompt-models',exercises.proof],
-    ['/app/practice/tupu-basics/basics-inspire-agent',exercises.pitch],
-    ['/app/practice/tupu-whats-new/whatsnew-agent-v2',exercises.agent],
-    ['/app/practice/tupu-basics/basics-video-edit-audio',exercises.voice],
-    ['/app/practice/tupu-basics/basics-multi-ref',exercises.speaker],
-    ['/app/practice/tupu-whats-new/whatsnew-image-editor',exercises.bloom],
-    ['/app/practice/tupu-whats-new/whatsnew-3d-parts-recolor',exercises.lamp],
-  ]);
-  if(article.section!=='academy'&&article.section!=='cases')return '';
-  const selected=article.section==='academy'&&article.slug==='canvas-recovery'&&!article.practicePath
-    ? exercises.recovery : article.section==='academy'&&article.slug==='asset-library'&&!article.practicePath
-    ? exercises.assets : article.section==='academy'&&article.slug==='first-canvas'&&!article.practicePath
-    ? exercises.welcome : article.section==='academy'&&article.slug==='client-review'&&!article.practicePath 
-    ? exercises.review : article.section==='academy'&&article.slug==='dusk-product-series'?exercises.dusk:choices.get(course);
-  return (selected||[]).map(([href,title])=>'<a class="btn" href="'+escape(href)+'" target="_blank" rel="noopener noreferrer">'+title+'</a>').join('');
+// 站内只接受读者栏目的地址，不开放后台、草稿和任意相对路径。
+function readerLink(url: string) {
+  return /^\/(?:academy|paths|cases|prompts|changelog|blog|help|faq)(?:\/(?!\.{1,2}(?:[/?#]|$))[a-zA-Z0-9._~-]+)?\/?(?:\?(?:topic=[a-zA-Z0-9._~-]+|q=(?:[a-zA-Z0-9._~+-]|%[0-9a-fA-F]{2})+))?(?:#step-[1-9]\d*)?$/.test(url);
 }
-const coursePages = new Set([
-  "/academy/course-whatsnew-layer-split",
-  "/academy/course-whatsnew-image-editor",
-  "/academy/course-whatsnew-agent-v2",
-  "/academy/course-whatsnew-toolbar-custom",
-  "/academy/course-whatsnew-seedance-video-edit",
-  "/academy/course-whatsnew-3d-parts-recolor",
-  "/academy/course-whatsnew-transparent-png",
-  "/academy/course-basics-image-i2i",
-  "/academy/course-basics-prompt-models",
-  "/academy/course-basics-video-frames",
-  "/academy/course-basics-multi-ref",
-  "/academy/course-basics-video-edit-audio",
-  "/academy/course-basics-inspire-agent",
-  "/academy/course-design-sketch-board",
-  "/academy/course-design-inpaint-refine",
-  "/academy/course-design-color-hd",
-  "/academy/course-design-image-layers",
-  "/academy/course-design-poster-layout"
-]);
-const readerLink = (url: string) => coursePages.has(url) ||
-  /^\/academy\/(?:entry|company|market)-[a-z0-9-]+-lab$/.test(url) ||
-  /^\/(?:help|faq|blog|cases|prompts|paths)(?:\/[a-z0-9-]+|\?topic=[a-z0-9-]+)?$/.test(url);
-md.validateLink = (url) => readerLink(url) || localExercises.has(url) || !!httpsUrl(url) || !!upload(url) || practice.test(url) || canvas.test(url);
+md.validateLink = url => readerLink(url) || !!httpsUrl(url) || !!upload(url) || practice.test(url) || canvas.test(url);
 md.renderer.rules.link_open = (tokens, i, options, _env, renderer) => {
   const token = tokens[i];
   const url = String(token.attrGet('href') || '');
   if (practice.test(url) || canvas.test(url)) token.attrSet('href', home + url);
-  if (!readerLink(url) && !localExercises.has(url)) token.attrSet('target', '_blank');
+  const file = upload(url);
+  if (file) token.attrSet('href', file);
+  if (!readerLink(url)) token.attrSet('target', '_blank');
   token.attrSet('rel', 'noopener noreferrer');
   return renderer.renderToken(tokens, i, options);
 };
@@ -230,51 +93,54 @@ md.renderer.rules.image = (tokens, i) => {
 export function inspectPracticeLinks(body: unknown) {
   let active = 0;
   const lines = new Set<number>();
-  if (typeof body === 'string' && /\/(?:academy|learn)\//.test(body)) {
+  if (typeof body === 'string' && body.includes('](')) {
     for (const token of md.parse(body, {})) {
       if (token.type !== 'inline') continue;
       let line = (token.map?.[0] ?? 0) + 1;
       for (const child of token.children ?? []) {
-        if (child.type === 'link_open' && localExercises.has(String(child.attrGet('href') || ''))) active++;
+        if (child.type === 'link_open') {
+          const url = String(child.attrGet('href') || '');
+          if (readerLink(url) || practice.test(url) || canvas.test(url)) active++;
+        }
         if (child.type === 'softbreak' || child.type === 'hardbreak') line++;
-        if (child.type === 'text' && /\]\(\s*<?\/(?:academy|learn)\//.test(child.content)) lines.add(line);
+        if (child.type === 'text' && /\]\(\s*<?\//.test(child.content)) lines.add(line);
       }
     }
   }
   const missing = [...lines];
   const message = missing.length
     ? '正文第 ' + missing.slice(0, 5).join('、') + (missing.length > 5 ? ' 等' : '') +
-      ' 行附近有练习链接显示为普通文字，请核对课程地址、步骤和章号。'
+      ' 行附近有站内链接显示为普通文字，请核对栏目和地址。'
     : '';
   return { active, missing, message };
 }
 
-type Recording = { path:string; url:string; poster?:string; captions?:string; chapters:Chapter[] };
-function hero(article: any, film?:Recording) {
-  const still = film?.poster;
-  const poster = upload(article.cover?.url) || (still && (still===film?.url.replace(/\.mp4$/,'.jpg') || still==='/learn/media/latte-after.jpg') ? still : '');
+type PreviewArticle = LearningFields & {
+  documentId?: string; title?: string; summary?: string; section?: string; body?: string; readerData?: unknown;
+  cover?: { url?: string; alternativeText?: string }; video?: { url?: string }; videoUrl?: string;
+  practiceTitle?: string; practicePath?: string; canvasPath?: string;
+};
+
+function hero(article: PreviewArticle) {
+  const poster = upload(article.cover?.url);
   const local = upload(article.video?.url);
-  const src = local || httpsUrl(article.videoUrl) || film?.url;
-  const subtitles = film?.captions && film.captions===film.url.replace(/\.mp4$/,'.zh-CN.vtt') ?
-    '<track kind="captions" src="'+escape(film.captions)+'" srclang="zh-CN" label="简体中文" default>' : '';
+  const src = local || httpsUrl(article.videoUrl);
   const course = practice.test(article.practicePath) ? article.practicePath : '';
   const example = canvas.test(article.canvasPath) ? article.canvasPath : '';
-  const exercise = exerciseLinks(article,course);
-  if (!src && !poster && !course && !example && !exercise) return '';
+  if (!src && !poster && !course && !example) return '';
 
   const media = src
-    ? `<video controls playsinline preload="${local || film ? 'metadata' : 'none'}" aria-label="教学视频"
-        src="${escape(src)}"${poster ? ` poster="${escape(poster)}"` : ''}>${subtitles}当前浏览器不支持视频播放。</video>`
-    : poster ? `<img src="${escape(poster)}" alt="${escape(article.cover.alternativeText)}">` : '';
+    ? `<video controls playsinline preload="${local ? 'metadata' : 'none'}" aria-label="教学视频"
+        src="${escape(src)}"${poster ? ` poster="${escape(poster)}"` : ''}>当前浏览器不支持视频播放。</video>`
+    : poster ? `<img src="${escape(poster)}" alt="${escape(article.cover?.alternativeText)}">` : '';
   const start = course && `<a class="btn primary" href="${home}${course}" target="_blank" rel="noopener noreferrer">开始练习
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`;
   const view = example && `<a class="btn" href="${home}${example}" target="_blank" rel="noopener noreferrer">查看示例画布</a>`;
-  const actions = (course || example || exercise) && `<aside aria-label="实操入口">
-    <div class="caption">${course ? '互动课程' : exercise ? '免登录实操':'示例画布'}</div>
+  const actions = (course || example) && `<aside aria-label="实操入口">
+    <div class="caption">${course ? '互动课程' : '示例画布'}</div>
     ${course && article.practiceTitle ? `<strong>${escape(article.practiceTitle)}</strong>` : ''}
     ${course && '<p class="requirement">请在电脑上登录已开通互动课程的账号。</p>'}
-    ${film ? '<p class="caption">当前使用学院本机录屏，上传新视频后请核对章节。</p>' : ''}
-    <div class="actions">${exercise}${start}${view}</div>
+    <div class="actions">${start}${view}</div>
   </aside>`;
   return `<div class="hero${media && actions ? ' split' : ''}">${media}${actions}</div>`;
 }
@@ -284,35 +150,19 @@ function renderChapter({ title, seconds, step }: Chapter) {
   return `<li><time datetime="PT${seconds}S">${time}</time>${escape(title)}${step ? `<small>跟练第 ${step} 步</small>` : ''}</li>`;
 }
 
-export function previewPolicy(nonce?:string) {
-  const script=nonce && /^[a-zA-Z0-9+/]{24}$/.test(nonce) ? "script-src 'nonce-"+nonce+"'; " : '';
+const validNonce = (nonce: unknown): nonce is string => typeof nonce === 'string' && /^[a-zA-Z0-9+/]{24}$/.test(nonce);
+export function previewPolicy(nonce?: string) {
+  const script = validNonce(nonce) ? "script-src 'nonce-" + nonce + "'; " : '';
   return "default-src 'none'; "+script+"style-src 'unsafe-inline'; img-src 'self'; media-src 'self' https:; base-uri 'none'; form-action 'none'";
 }
 
-export function localGuideFor(slug: unknown) {
-  if (slug === 'client-review') return 'review-host';
-  if (slug === 'first-canvas') return 'welcome-studio';
-  if (slug === 'canvas-recovery') return 'recovery-studio';
-  if (slug === 'asset-library') return 'library-studio';
-}
-
-export function renderPreview(article: any, inventory: Recording[]=[], nonce?:string): string {
+export function renderPreview(article: PreviewArticle, nonce?: string): string {
   const title = escape(article.title) || '未命名文章';
   const links = inspectPracticeLinks(article.body);
-  const section = sections.get(article.section) || '文章';
-  const { scenario, difficulty, prompt, chapters:customChapters } = learningFields(article);
-  const localGuide = !article.practicePath && localGuideFor(article.slug);
-  const guidePath = '/academy/' + article.slug;
-  const film = article.section === 'academy' && !article.video?.url && !article.videoUrl && Array.isArray(inventory)
-    ? localGuide ? {
-        path:guidePath, url:'/learn/kits/'+localGuide+'.mp4',
-        captions:'/learn/kits/'+localGuide+'.zh-CN.vtt',poster:'/learn/kits/'+localGuide+'.jpg',
-        chapters:inventory.find(item=>item.path===guidePath)?.chapters||[]
-      } : practice.test(article.practicePath)
-        ? inventory.find(item=>item.path===article.practicePath && /^\/learn\/recordings\/[a-z0-9-]+\.mp4$/.test(item.url))
-        : undefined
-    : undefined;
-  const chapters = customChapters.length ? customChapters : chaptersOf(film?.chapters) || [];
+  const isPath = article.section === 'academy' && (article.readerData as { kind?: unknown })?.kind === 'path';
+  const section = isPath ? '学习路径' : sections.get(article.section) || '文章';
+  const { scenario, difficulty, prompt, chapters } = learningFields(article);
+  const canSeek = validNonce(nonce) && chapters.length && (upload(article.video?.url) || httpsUrl(article.videoUrl));
   const meta = [scenario, difficulty].filter(Boolean).join(' · ');
   return `<!doctype html>
 <html lang="zh-CN" data-skin="liquid">
@@ -336,14 +186,89 @@ export function renderPreview(article: any, inventory: Recording[]=[], nonce?:st
   ${links.message ? `<p role="status" class="summary"><strong>发布前检查</strong> ${escape(links.message)}</p>` : ''}
   ${meta ? `<p class="caption">${escape(meta)}</p>` : ''}
   ${article.summary ? `<p class="summary">${escape(article.summary)}</p>` : ''}
-  ${hero(article,film)}
+  ${hero(article)}
   ${chapters.length ? `<h2>视频章节</h2><ol class="chapters">${chapters.map(renderChapter).join('')}</ol>` : ''}
   ${prompt ? `<h2>可复制提示词</h2><pre class="prompt">${escape(prompt)}</pre>` : ''}
   <div class="body">${md.render(typeof article.body === 'string' ? article.body : '')}</div>
 </article></main>
-${nonce && chapters.length ? '<script nonce="' + escape(nonce) + '" src="/learn/preview-chapters.js"></script>' : ''}
+${canSeek ? '<script nonce="' + nonce + '">' + chapterScript + '</script>' : ''}
 </body></html>`;
 }
+
+// 脚本仅使用页面上已转义的章节信息，不拼接编辑者输入。
+const chapterScript = `
+// Author preview only. The document still has readable timestamps when scripting is unavailable.
+(() => {
+  const video = document.querySelector('.hero video');
+  const list = document.querySelector('ol.chapters');
+  if (!video || !list) return;
+  const status = document.createElement('p');
+  status.className = 'caption chapter-status';
+  status.setAttribute('role', 'status');
+  list.before(status);
+  let last = -2;
+  const rows = Array.from(list.children).map((node, i) => {
+    const seconds = Number(node.querySelector('time').dateTime.slice(2, -1));
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.append(...node.childNodes);
+    node.classList.add('cue');
+    node.append(button);
+    const title = Array.from(button.childNodes)
+      .filter(n => n.nodeType === Node.TEXT_NODE)
+      .map(n => n.textContent)
+      .join('');
+    button.addEventListener('click', () => {
+      if (video.error) return;
+      video.pause();
+      // Preserve fractional starts and never play or fetch third-party video without user input.
+      if (video.readyState === 0) {
+        video.addEventListener(
+          'loadedmetadata',
+          () => {
+            if (seconds < video.duration) video.currentTime = seconds;
+          },
+          { once: true },
+        );
+        video.load();
+      } else video.currentTime = seconds;
+      video.focus({ preventScroll: true });
+      video.scrollIntoView({ block: 'center' });
+      update();
+    });
+    return { seconds, button, title, number: i + 1 };
+  });
+  function update() {
+    if (video.error) {
+      status.textContent = '暂时无法试播，请检查视频文件或地址。';
+      for (const row of rows) row.button.disabled = true;
+      return;
+    }
+    let now = -1;
+    const bad = [];
+    for (const [i, row] of rows.entries()) {
+      const { seconds, button } = row;
+      const past = Number.isFinite(video.duration) && seconds >= video.duration;
+      button.disabled = past;
+      if (past) bad.push(row.number);
+      if (!past && seconds <= video.currentTime + 0.02) now = i;
+    }
+    if (now !== last) {
+      if (last >= 0) rows[last].button.removeAttribute('aria-current');
+      if (now >= 0) rows[now].button.setAttribute('aria-current', 'true');
+      last = now;
+    }
+    const hint = bad.length
+      ? '第 ' + bad.join('、') + ' 章超出视频时长，请在编辑器中调整起点。'
+      : '点击章节可暂停并定位，便于核对画面和跟练步骤。';
+    const message = now >= 0 ? '第 ' + (now + 1) + ' 章 · ' + rows[now].title + '　' + hint : hint;
+    if (status.textContent !== message) status.textContent = message;
+  }
+  for (const type of ['loadedmetadata', 'durationchange', 'timeupdate', 'seeked', 'error'])
+    video.addEventListener(type, update);
+  update();
+})();
+`;
 
 // 与灵感图谱 skin-liquid.css 的两套石墨银色板及公共控件保持一致。
 const styles = `
@@ -381,7 +306,8 @@ header { position:sticky; top:0; z-index:1; background:var(--glass); border-bott
 .bar,.brand,.badge,.btn,.actions { display:flex; align-items:center; gap:8px }
 .bar { height:60px; max-width:1100px; margin:auto; padding-inline:24px; font-size:14px; color:var(--tx-lo) }
 .brand { color:var(--tx-hi); font-weight:650; font-size:16px }
-.brand::before { content:""; width:38px; height:23px; background:currentColor; mask:url(/tupu-logo.svg) center/contain no-repeat }
+.brand::before { content:""; width:25px; height:25px; background:url(/tupu-logo.svg) center/contain no-repeat }
+@media (prefers-color-scheme:dark) { .brand::before { background-color:#fff; background-size:82%; border-radius:6px } }
 .section { padding-left:16px; margin-left:8px; border-left:1px solid var(--line); line-height:1.2 }
 .badge { margin-left:auto; border:1px solid var(--line); border-radius:999px; font-size:12px; padding:3px 10px; gap:5px }
 svg { width:1.15em; height:1.15em; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }

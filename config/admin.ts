@@ -17,10 +17,12 @@ export default {
         if (!ctx?.state.userAbility?.can('plugin::content-manager.explorer.read', uid)) return;
         if (status === 'published') {
           const article = await strapi.documents(uid).findOne({
-            documentId, status: 'published', fields: ['section', 'slug'],
+            documentId, status: 'published', fields: ['section', 'slug', 'readerData'],
           });
           if (!article?.slug || !article.section) return;
-          const route = article.section === 'updates' ? 'changelog' : article.section;
+          const route = article.section === 'updates' ? 'changelog'
+            : article.section === 'academy' && article.readerData?.kind === 'path' ? 'paths'
+            : article.section;
           return ctx.origin + '/' + route + '/' + encodeURIComponent(article.slug);
         }
         return ctx.origin + previewLink(documentId);

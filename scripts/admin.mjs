@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
-export const base = 'http://127.0.0.1:1337';
-export const dir = join(homedir(), '.config', 'tupu-cms');
+export const base = 'http://127.0.0.1:1340';
+export const dir = join(homedir(), '.config', 'tupu-cms-rebuild');
 export const credentials = () => JSON.parse(readFileSync(join(dir, 'admin.json'), 'utf8'));
 export async function request(path, method = 'GET', body, token) {
   const json = body && !(body instanceof FormData);

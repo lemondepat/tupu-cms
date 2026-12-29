@@ -23,7 +23,7 @@ const ChaptersInput = forwardRef<HTMLButtonElement, Props>(function ChaptersInpu
               onChange={e => update(i, { seconds: e.target.value ? e.target.valueAsNumber : null })} />
           </label>
           <label>章节标题
-            <input type="text" placeholder="例如调整运镜" value={row.title}
+            <input type="text" placeholder="输入章节标题" value={row.title}
               onChange={e => update(i, { title: e.target.value })} />
           </label>
           <label>跟练步骤

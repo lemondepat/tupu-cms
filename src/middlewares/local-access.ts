@@ -2,7 +2,7 @@ import type { Core } from '@strapi/strapi';
 import { tools } from '../access';
 
 const middleware: Core.MiddlewareFactory = () => async (ctx, next) => {
-  if (!['127.0.0.1:1337', 'localhost:1337'].includes(ctx.host)) return ctx.forbidden();
+  if (!['127.0.0.1:1340', 'localhost:1340'].includes(ctx.host)) return ctx.forbidden();
   if (ctx.method === 'POST' && /^\/mcp\/?$/i.test(ctx.path)) {
     const messages = [ctx.request.body].flat();
     for (const message of messages) {

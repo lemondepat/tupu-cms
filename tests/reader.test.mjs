@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readerRoutes } from '../src/reader.ts';
+import { readerRoutes, reviewRoute } from '../src/reader.ts';
 import * as content from '../src/preview.ts';
-import recordings from '../public/learn/recordings-index.json' with { type: 'json' };
+
 
 const publishedAt = '2026-12-19T00:00:00.000Z';
 const published = {
@@ -14,7 +14,7 @@ const published = {
   cover: { url: '/uploads/canvas.png' },
   video: { url: '/uploads/demo.mp4' },
   videoUrl: 'https://media.example.com/other.mp4',
-  practicePath: '/app/practice/tupu-whats-new/whatsnew-seedance-video-edit',
+  practicePath: '/app/practice/group/unit',
   canvasPath: '/review/private',
   category: { name: '不可见', publishedAt: null },
   tags: [{ name: '不可见' }, { name: '公开', publishedAt }],
@@ -148,128 +148,117 @@ test('未发布与不存在的文章都返回 404', async () => {
   }
 });
 
-const flower = recordings.find((item) => item.path === '/app/practice/tupu-whats-new/whatsnew-image-editor');
-const flowerDraft = { section: 'academy', practicePath: flower.path, title: '花展海报改期' };
-
-test('无自带视频的花展教程草稿使用配套录屏、十章时间点及本机编辑入口', () => {
-  const html = content.renderPreview(flowerDraft, recordings);
-  assert.ok(html.includes('src="' + flower.url + '"'));
-  assert.match(html, /当前使用学院本机录屏/);
-  assert.match(html, /href="\/learn\/image-editor\/"/);
-  assert.equal(flower.chapters.length, 10);
-  assert.equal((html.match(/<li><time /g) || []).length, 10);
-  for (const { seconds, title, step } of flower.chapters) {
-    assert.ok(html.includes('datetime="PT' + seconds + 'S"'));
-    assert.ok(html.includes(title + '<small>跟练第 ' + step + ' 步</small>'));
-  }
-  const custom = [{ seconds: 2.5, title: '手填开场', step: 1 }];
-  const edited = content.renderPreview({ ...flowerDraft, chapters: custom }, recordings);
-  assert.ok(edited.includes('src="' + flower.url + '"'));
-  assert.match(edited, /手填开场/);
-  assert.equal((edited.match(/<li><time /g) || []).length, 1);
+test('未发布的草稿不会触发预置条目或内容回填', async () => {
+  const read = fakeReader(draft);
+  assert.deepEqual((await read()).body, { data: [] });
+  const page = content.renderPreview({ section: 'academy', title: '标题', body: '' });
+  assert.doesNotMatch(page, /<video |<img |<a |<script |<ol class="chapters">/);
 });
 
-test('上传文件优先于 HTTPS 直链，二者均不带入旧录屏和默认章节', () => {
-  for (const video of [null, published.video]) {
-    const html = content.renderPreview({ ...flowerDraft, video, videoUrl: published.videoUrl }, recordings);
-    assert.ok(html.includes('src="' + (video?.url || published.videoUrl) + '"'));
-    if (video) assert.ok(!html.includes(published.videoUrl));
-    assert.doesNotMatch(html, /\/learn\/recordings\/|当前使用学院本机录屏|<ol class="chapters">/);
-  }
-});
-
-test('同路径的非教程、缺失课程和非本机录屏地址不触发录屏或章节回退', () => {
-  for (const [article, inventory] of [
-    [{ ...flowerDraft, section: 'cases' }, recordings],
-    [{ ...flowerDraft, practicePath: '/app/practice/tupu-whats-new/whatsnew-toolbar-custom' }, [flower]],
-    [flowerDraft, []],
-    [flowerDraft, [{ ...flower, url: 'https://media.example.com/demo.mp4' }]],
-    [flowerDraft, [{ ...flower, url: '/learn/recordings/../demo.mp4' }]],
-  ]) {
-    const html = content.renderPreview(article, inventory);
-    assert.doesNotMatch(html, /<video |当前使用学院本机录屏|<ol class="chapters">/);
-  }
-});
-
-test('音箱课的正文、预览和章节指向本机练习，其他相对路径不转成可点击链接', () => {
-  const speaker = recordings.find((f) => f.path.endsWith('/basics-multi-ref'));
-  const body =
-    '[去排字](/learn/image-editor/?project=speaker) [别名](/learn/image-editor/?project=unknown) [后台](/admin/editorial)';
-  const html = content.renderPreview({ ...flowerDraft, body, practicePath: speaker.path }, recordings);
-  assert.match(html, /href="\/learn\/image-editor\/\?project=speaker"[^>]+>去排字/);
-  assert.match(html, /href="\/academy\/course-basics-multi-ref\?drill=1"/);
-  assert.doesNotMatch(html, /href="\/admin\/|href="[^"]*project=unknown/);
-  assert.ok(html.includes('src="' + speaker.url + '"'));
-  assert.equal((html.match(/<li><time /g) || []).length, 15);
-  const bare = { ...flowerDraft, cover: null, practicePath: speaker.path };
-  assert.match(content.renderPreview(bare, recordings), /poster="\/learn\/recordings\/basics-multi-ref.jpg"/);
-  assert.doesNotMatch(
-    content.renderPreview(bare, [{ ...speaker, poster: '/learn/recordings/../x.jpg' }]),
-    /poster="/
-  );
-});
-
-test('三维录屏只替换教程空视频位，案例和教程都有本地试色入口，FAQ 只呈现正文中的显式链接', () => {
-  const lamp = recordings.find((r) => r.path.endsWith('/whatsnew-3d-parts-recolor'));
-  assert.ok(lamp);
-  const base = {
-    ...flowerDraft,
-    practicePath: lamp.path,
-    practiceTitle: '3D 拆件和颜色',
-    cover: null,
-    body: '',
+test('本机预览需要本机地址和独立授权，未授权时不查询草稿', async () => {
+  let reads = 0;
+  const server = {
+    documents() {
+      return {
+        findMany(q) {
+          reads++;
+          assert.equal(q.status, 'draft');
+          return [{ ...draft, updatedAt: '2026-01-01' }];
+        },
+      };
+    },
   };
-  const academy = content.renderPreview(base, recordings);
-  assert.equal((academy.match(/<li><time /g) || []).length, 8);
-  assert.ok(academy.includes('src="' + lamp.url + '"'));
-  assert.match(academy, /试做台灯配色/);
-  const sample = content.renderPreview({ ...base, section: 'cases' }, recordings);
-  assert.doesNotMatch(sample, /<video /);
-  assert.match(sample, /试做台灯配色/);
-  const faq = content.renderPreview(
-    { ...base, section: 'faq', body: '[本机试色](/academy/course-whatsnew-3d-parts-recolor?drill=1)' },
-    recordings
-  );
-  assert.doesNotMatch(faq, /试做台灯配色/);
-  assert.match(faq, /href="\/academy\/course-whatsnew-3d-parts-recolor\?drill=1"[^>]+>本机试色/);
+  const route = reviewRoute(server, content, key => key === 'valid');
+  async function preview(addr, key) {
+    const headers = {};
+    const ctx = {
+      req: { socket: { remoteAddress: addr } },
+      get: name => name === 'X-Local-Review' ? key : '',
+      set(name, value) { headers[name] = value; },
+      notFound() { this.status = 404; },
+    };
+    await route.handler(ctx);
+    assert.equal(headers['Cache-Control'], 'private, no-store');
+    assert.equal(headers['X-Robots-Tag'], 'noindex, nofollow');
+    return ctx;
+  }
+  assert.equal((await preview('127.0.0.1', '')).status, 404);
+  assert.equal((await preview('192.0.2.1', 'valid')).status, 404);
+  assert.equal(reads, 0);
+  const result = await preview('127.0.0.1', 'valid');
+  assert.equal(reads, 1);
+  assert.equal(result.body.data[0].slug, draft.slug);
+  assert.equal(result.body.data[0].reviewDate, '2026-01-01');
+  assert.equal(result.body.data[0].createdBy, undefined);
 });
 
-test('带有效预览授权的页面采用同一脚本限制，草稿字段不能插入脚本', () => {
+test('学习路径使用教程的结构化字段，不为其他栏目自动改名', async () => {
+  const path = { ...published, readerData: {kind:'path', lessons:[{id:'unit', goal:'完成'}]} };
+  const read = fakeReader(path);
+  assert.deepEqual((await read()).body.data[0].readerData, path.readerData);
+  assert.match(content.renderPreview(path), /class="section">学习路径/);
+  assert.match(content.renderPreview({ ...path, section: 'help' }), /class="section">帮助中心/);
+});
+
+test('只预览草稿配置的媒体和章节，上传文件优先于 HTTPS 直链', () => {
+  const page = content.renderPreview({ ...published, video: null });
+  assert.ok(page.includes('src="' + published.videoUrl + '"'));
+  assert.match(page, /preload="none"/);
+  assert.doesNotMatch(page, /<ol class="chapters">/);
+  const chapters = [{ seconds: 1.25, title: '播放', step: 2 }];
+  const own = content.renderPreview({ ...published, chapters });
+  assert.ok(own.includes('src="' + published.video.url + '"'));
+  assert.ok(!own.includes(published.videoUrl));
+  assert.match(own, /poster="\/uploads\/canvas.png"/);
+  assert.match(own, /datetime="PT1.25S"/);
+  assert.match(own, /播放<small>跟练第 2 步/);
+  assert.doesNotMatch(own, /<script/);
+  assert.doesNotMatch(content.renderPreview({ practicePath: published.practicePath }), /<video |<ol class="chapters">/);
+});
+
+test('脚本仅在提供有效 nonce、视频与章节时出现，用户输入不能插入脚本', () => {
   const nonce = 'a'.repeat(24);
-  const html = content.renderPreview({ ...flowerDraft, body: '<script>hello()</script>' }, recordings, nonce);
+  const sample = { ...draft, body:'<script>bad()</script>', chapters: [{ seconds: 0, title:'</script><script>bad()</script>' }] };
+  const html = content.renderPreview(sample, nonce);
   assert.ok(html.includes('content="' + content.previewPolicy(nonce) + '"'));
   assert.ok(content.previewPolicy(nonce).includes("script-src 'nonce-" + nonce + "'"));
-  assert.doesNotMatch(content.previewPolicy(), /script-src/);
-  assert.doesNotMatch(content.previewPolicy("' unsafe-inline"), /script-src/);
   assert.equal((html.match(/<script /g) || []).length, 1);
-  assert.ok(html.includes('<script nonce="' + nonce + '" src="/learn/preview-chapters.js"></script>'));
-  assert.doesNotMatch(html, /<script>hello/);
+  assert.ok(html.includes('<script nonce="' + nonce + '">'));
+  assert.doesNotMatch(html, /<script>bad/);
+  for (const invalid of [undefined, "' unsafe-inline", 'a'.repeat(25)]) {
+    assert.doesNotMatch(content.previewPolicy(invalid), /script-src/);
+    assert.doesNotMatch(content.renderPreview(sample, invalid), /<script /);
+  }
+  assert.doesNotMatch(content.renderPreview({ ...sample, chapters: [] }, nonce), /<script /);
+  assert.doesNotMatch(content.renderPreview({ ...sample, video: null, videoUrl: '' }, nonce), /<script /);
 });
 
-test('花展两门课按需使用同名演练录屏，答疑可以连到练习，编辑上传的视频优先', () => {
-  for (const [id, count, target] of [
-    ['whatsnew-layer-split', 9, 'step=9'],
-    ['whatsnew-transparent-png', 10, 'inspect=1'],
-  ]) {
-    const source = recordings.find((f) => f.path.endsWith('/' + id));
-    const lesson = { ...flowerDraft, practicePath: source.path, title: '花展邀请卡' };
-    const page = content.renderPreview(lesson, recordings);
-    assert.equal((page.match(/<li><time /g) || []).length, count);
-    assert.ok(page.includes('src="' + source.url + '"'));
-    assert.ok(page.includes('src="' + source.captions + '"'));
-    const alternative = content.renderPreview(
-      { ...lesson, video: { url: '/uploads/flower.mp4' } },
-      recordings
-    );
-    assert.ok(alternative.includes('/uploads/flower.mp4'));
-    assert.ok(!alternative.includes(source.captions));
-    const url = '/academy/course-' + id + '?drill=1&' + target;
-    const faq = content.renderPreview(
-      { section: 'faq', body: '[练习](' + url + ') [其他](' + url + '&other=1)' },
-      recordings
-    );
-    assert.ok(faq.includes('href="' + url.replace('&', '&amp;') + '"'));
-    assert.ok(!faq.includes('other=1"'));
-    assert.doesNotMatch(faq, /<video /);
+test('Markdown 支持各读者栏目和步骤链接，拒绝后台、未知地址及路径穿越', () => {
+  for (const area of ['academy', 'paths', 'cases', 'prompts', 'changelog', 'blog', 'help', 'faq']) {
+    for (const end of ['', '/item', '/item#step-2', '?topic=item', '?q=term']) {
+      const url = '/' + area + end;
+      assert.ok(content.md.render('[阅读](' + url + ')').includes('href="' + url + '"'));
+    }
+  }
+  for (const url of ['/admin/editorial', '/draft-preview/id', '/unknown/entry', '//example.com', '/help/..', '/faq/../admin', '/help/%2e%2e', '/academy/entry?other=1', '/uploads/%2e%2e%2fprivate', 'javascript:bad', 'https://user:password@example.org']) {
+    assert.doesNotMatch(content.md.render('[阅读](' + url + ')'), /<a /, url);
+  }
+  const body = '[阅读](/help/item)\n[无效](/admin)\n`[代码](/admin)`';
+  const result = content.inspectPracticeLinks(body);
+  assert.equal(result.active, 1);
+  assert.deepEqual(result.missing, [2]);
+  assert.match(content.renderPreview({ body }), /第 2 行/);
+  assert.ok(content.md.render('[练习](' + published.practicePath + ')').includes('href="https://tupu.design' + published.practicePath + '"'));
+});
+
+test('媒体库文件只接受本站路径或当前本机端口，拒绝外来绝对地址', () => {
+  const local = '/uploads/media_123.png';
+  for (const prefix of ['', 'http://localhost:1340', 'http://127.0.0.1:1340']) {
+    assert.equal(content.upload(prefix + local), local);
+    assert.ok(content.md.render('![图片](' + prefix + local + ')').includes('src="' + local + '"'));
+  }
+  for (const prefix of ['https://example.org', 'http://localhost:1234', 'http://127.0.0.1:1234']) {
+    assert.equal(content.upload(prefix + local), '');
+    assert.doesNotMatch(content.md.render('![图片](' + prefix + local + ')'), /<img /);
   }
 });

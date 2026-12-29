@@ -10,10 +10,10 @@ const labels = {
 };
 const hints = {
   demoVideo:'场景实训中独立播放的操作录屏，使用带字幕的 MP4。',
-  readerData: '互动课可在 steps 编辑场景、选项、答案和解析。学习路径可调整 lessons 和 checks。保留 kind 和固定标识，更新后请在本机预览。',
+  readerData: '选择合适的内容类型，按需设置课程、学习路径或关联文章。',
   slug: '使用简短的英文和连字符，例如 video-edit。发布后请保持不变。',
   summary: '用一两句话说明读者能学会什么，最多 500 字。',
-  scenario: '按用户想完成的任务归类，建议沿用已有场景名称。',
+  scenario: '按用户想完成的任务归类。',
   difficulty: '选择课程、案例或提示词适合的用户水平。其他文章可以留空。',
   prompt: '直接填写用户可复制的完整指令。模型选择、替换素材和参数说明请写在正文。',
   chapters: '按开始时间排序。填写跟练步骤后，章节可与对应步骤联动。步骤从 1 开始。',
@@ -30,8 +30,8 @@ for (const model of ['article', 'category', 'tag']) {
     delete list.mainField;
     if (labels[field]) edit.label = list.label = labels[field];
     if (hints[field]) edit.description = hints[field];
-    if (field === 'practicePath') edit.placeholder = '/app/practice/tupu-whats-new/whatsnew-seedance-video-edit';
-    if (field === 'scenario') edit.placeholder = '例如电商设计、商业摄影、影视广告';
+    if (field === 'practicePath') edit.placeholder = '/app/practice/课程系列标识/课程标识';
+    if (field === 'scenario') edit.placeholder = '填写适用场景';
   }
   settings.defaultSortBy = 'updatedAt';
   settings.defaultSortOrder = 'DESC';

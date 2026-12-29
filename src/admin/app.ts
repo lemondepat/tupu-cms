@@ -1,7 +1,6 @@
 import type { StrapiApp } from '@strapi/strapi/admin';
 import type { ContentManagerPlugin } from '@strapi/content-manager/strapi-admin';
 import { Book } from '@strapi/icons';
-import { coursePanel } from './extensions/CoursePanel';
 import { articleRead } from './extensions/editorial';
 import { editorialPanel } from './extensions/EditorialPanel';
 import { sectionColumn } from './extensions/sectionColumn';
@@ -65,7 +64,7 @@ export default {
     >;
     manager.addEditViewSidePanel(panels => {
       const index = panels.findIndex(panel => panel.type === 'actions') + 1;
-      return [...panels.slice(0, index), editorialPanel, ...panels.slice(index), coursePanel];
+      return [...panels.slice(0, index), editorialPanel, ...panels.slice(index)];
     });
     // Strapi 在 bootstrap 之后、首次渲染之前读取该键。保留管理员的语言选择。
     if (localStorage.getItem('STRAPI_GUIDED_TOUR') === null) {

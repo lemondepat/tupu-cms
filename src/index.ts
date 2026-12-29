@@ -4,8 +4,6 @@ import { allowTokenAction } from './access';
 import { validPreview, validReview } from './preview-link';
 import * as preview from './preview';
 import { readerRoutes, reviewRoute } from './reader';
-import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
 import { randomBytes } from 'node:crypto';
 
 export default {
@@ -50,18 +48,11 @@ export default {
         if (!draft) return ctx.notFound();
         ctx.set('Cache-Control', 'private, no-store');
         ctx.set('Referrer-Policy', 'no-referrer');
+        ctx.set('X-Robots-Tag', 'noindex, nofollow');
         const nonce = randomBytes(18).toString('base64');
         ctx.set('Content-Security-Policy', preview.previewPolicy(nonce) + "; frame-ancestors 'self'");
         ctx.type = 'html';
-        const inventory = await readFile(join(strapi.dirs.static.public,'learn','recordings-index.json'),'utf8')
-          .then(raw=>JSON.parse(raw)).catch(()=>[]);
-        const localGuide = preview.localGuideFor(draft.slug);
-        if (draft.section==='academy' && localGuide && !draft.practicePath && Array.isArray(inventory)) {
-          const guide = await readFile(join(strapi.dirs.static.public,'learn','kits',localGuide+'.json'),'utf8')
-            .then(raw=>preview.chaptersOf(JSON.parse(raw))).catch(()=>null);
-          if(guide) inventory.push({path:'/academy/'+draft.slug,chapters:guide.map(({seconds,title})=>({seconds,title}))});
-        }
-        ctx.body = preview.renderPreview(draft,inventory,nonce);
+        ctx.body = preview.renderPreview(draft, nonce);
       },
     }]);
   },
