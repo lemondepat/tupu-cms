@@ -6,7 +6,7 @@
   "scripts": {
     "build": "npm run build:reader && STRAPI_TELEMETRY_DISABLED=true strapi build",
     "develop": "STRAPI_TELEMETRY_DISABLED=true strapi develop",
-    "start": "STRAPI_TELEMETRY_DISABLED=true strapi start",
+    "start": "STRAPI_TELEMETRY_DISABLED=true node scripts/start-prod.mjs",
     "test": "node --test tests/*.test.mjs",
     "typecheck": "tsc --noEmit && tsc --noEmit -p src/admin && tsc -p reader",
     "test:live": "node --test tests/*.live.mjs",
