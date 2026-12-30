@@ -1,6 +1,6 @@
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
-import { createStrapi } from '@strapi/strapi';
+const { existsSync } = require('node:fs');
+const { join } = require('node:path');
+const { createStrapi } = require('@strapi/strapi');
 
 process.env.STRAPI_TELEMETRY_DISABLED ||= 'true';
 
@@ -36,4 +36,7 @@ async function shutdown(signal) {
 process.on('SIGTERM', () => void shutdown('SIGTERM'));
 process.on('SIGINT', () => void shutdown('SIGINT'));
 
-await app.start();
+app.start().catch(error => {
+  console.error('[tupu-cms] 启动失败：', error);
+  process.exit(1);
+});
