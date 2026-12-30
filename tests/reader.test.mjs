@@ -112,8 +112,8 @@ test('公开列表与直链只返回已发布版本和白名单字段，过滤�
   assert.deepEqual((await read('canvas')).body.data, list[0]);
 });
 
-test('案例与提示词公开中文难度与已排序的章节，章节内没有多余属性', async () => {
-  for (const section of ['cases', 'prompts']) {
+test('创作案例公开中文难度与已排序的章节，章节内没有多余属性', async () => {
+  for (const section of ['cases']) {
     const read = fakeReader({
       ...published,
       section,
@@ -234,7 +234,7 @@ test('脚本仅在提供有效 nonce、视频与章节时出现，用户输入�
 });
 
 test('Markdown 支持各读者栏目和步骤链接，拒绝后台、未知地址及路径穿越', () => {
-  for (const area of ['academy', 'paths', 'cases', 'prompts', 'changelog', 'blog', 'help', 'faq']) {
+  for (const area of ['academy', 'paths', 'cases', 'changelog', 'blog', 'help', 'faq']) {
     for (const end of ['', '/item', '/item#step-2', '?topic=item', '?q=term']) {
       const url = '/' + area + end;
       assert.ok(content.md.render('[阅读](' + url + ')').includes('href="' + url + '"'));

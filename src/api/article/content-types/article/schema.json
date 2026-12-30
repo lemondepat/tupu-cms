@@ -5,7 +5,7 @@
     "singularName": "article",
     "pluralName": "articles",
     "displayName": "文章",
-    "description": "维护教程、创作案例、提示词、更新、博客、帮助与常见问题"
+    "description": "维护教程、创作案例、更新、博客、帮助与常见问题"
   },
   "options": {
     "draftAndPublish": true
@@ -24,8 +24,7 @@
         "academy",
         "help",
         "faq",
-        "cases",
-        "prompts"
+        "cases"
       ],
       "required": true
     },

@@ -83,7 +83,7 @@ export function notesFor(values: Values, savedCategory: unknown): Note[] {
   const section = sectionKey(values.section, values.readerData);
   if (section && section !== 'paths' && (values.readerData as { kind?: string } | null)?.kind === 'path')
     check('学习路径请使用「教程学院」栏目');
-  const guide = ['academy', 'cases', 'prompts'].includes(section);
+  const guide = ['academy', 'cases'].includes(section);
   const extras = missing(
     guide ? { summary: '摘要', scenario: '创作场景', difficulty: '适合水平' } : { summary: '摘要' },
   );
@@ -93,7 +93,7 @@ export function notesFor(values: Values, savedCategory: unknown): Note[] {
   if (extras.length) tip('建议补充' + extras.join('、'));
   if ('prompt' in values && guide) {
     if (text(values.prompt)) ok('已填提示词，请核对来源和复现效果');
-    else tip(section === 'prompts' ? '建议提供完整的原创提示词，方便一键复制' : '可补充复现案例的提示词');
+    else tip('可补充复现案例的提示词');
   }
 
   const path = text(values.practicePath);

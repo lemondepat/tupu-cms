@@ -6,7 +6,7 @@ import { Learning, Prompt } from './Learning';
 
 type Props = { portal: Portal; section: Section };
 const labels = {
-  academy: '课程', paths: '学习路径', cases: '案例', prompts: '提示词',
+  academy: '课程', paths: '学习路径', cases: '案例',
   updates: '产品动态', blog: '文章', help: '操作指南', faq: '常见问题',
 };
 function Empty({ section }: { section: Section }) {

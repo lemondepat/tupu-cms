@@ -3,7 +3,7 @@ import { createReadStream } from 'node:fs';
 import { lstat, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const page = /^\/(?:academy|paths|cases|prompts|changelog|blog|help|faq)(?:\/[a-zA-Z0-9._~-]+)?\/?$/;
+const page = /^\/(?:academy|paths|cases|changelog|blog|help|faq)(?:\/[a-zA-Z0-9._~-]+)?\/?$/;
 const mediaPath = /^\/uploads\/[a-zA-Z0-9_~-][a-zA-Z0-9._~-]*\.(mp4|mov|webm)$/i;
 const mediaTypes = new Map([['mp4', 'video/mp4'], ['mov', 'video/quicktime'], ['webm', 'video/webm']]);
 

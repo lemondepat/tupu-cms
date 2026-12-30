@@ -8,9 +8,9 @@ function model(name) {
 test('文章、分类、标签均需要人工发布', () => {
   for (const name of ['article', 'category', 'tag']) assert.equal(model(name).options.draftAndPublish, true);
 });
-test('七类文章可附上视频、互动课程和示例画布，学习路径使用结构化内容', () => {
+test('六类文章可附上视频、互动课程和示例画布，学习路径使用结构化内容', () => {
   const a = model('article').attributes;
-  assert.deepEqual(a.section.enum, ['updates','blog','academy','help','faq','cases','prompts']);
+  assert.deepEqual(a.section.enum, ['updates','blog','academy','help','faq','cases']);
   assert.equal(a.readerData.customField, 'global::reader-content');
   assert.equal(a.scenario.type, 'string');
   assert.deepEqual(a.difficulty.enum, ['beginner','intermediate','professional']);

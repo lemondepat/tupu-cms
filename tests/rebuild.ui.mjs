@@ -33,7 +33,7 @@ test('八个栏目、搜索和无效直链在空数据下没有预置内容', as
         await p.locator('.empty h2').waitFor();
         assert.equal(await p.locator('main h1').textContent(),s.title);
         assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),s.path);
-        assert.equal(await p.locator('nav[aria-label="内容栏目"] a').count(),6);
+        assert.equal(await p.locator('nav[aria-label="内容栏目"] a').count(),5);
         assert.equal(await p.locator('a[href*="/admin"]').count(),0);
         assert.equal(await p.locator('main video, main img,main article').count(),0);
         if(s.key==='academy')await capture(p,'academy-'+width);

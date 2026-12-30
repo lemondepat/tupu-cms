@@ -27,7 +27,7 @@ import './desk.css';
 const permissions = [articleRead, articleCreate];
 const views = ['all', 'drafts', 'published', 'notes'] as const;
 type View = (typeof views)[number];
-const sections = ['academy', 'paths', 'cases', 'prompts', 'updates', 'blog', 'help', 'faq'] as const;
+const sections = ['academy', 'paths', 'cases', 'updates', 'blog', 'help', 'faq'] as const;
 const labels = { draft: '草稿', modified: '发布后有修改', published: '已发布' };
 const topic = (key: string) =>
   sections.some(s => s === key) ? zhHans[key as keyof typeof zhHans] : '未显示栏目';

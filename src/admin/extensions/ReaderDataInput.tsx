@@ -9,7 +9,7 @@ type Fields = { data: Data; edit: Edit };
 
 const types = new Map([
   ['lesson', '教学步骤'], ['lab', '互动课程'], ['path', '学习路径'],
-  ['support', '操作指南与问答'], ['journal', '官方博客'], ['piece', '案例与提示词'],
+  ['support', '操作指南与问答'], ['journal', '官方博客'], ['piece', '创作案例'],
   ['release', '产品动态'], ['editorial', '文章分类'],
 ]);
 

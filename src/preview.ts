@@ -2,7 +2,7 @@ import MarkdownIt from 'markdown-it';
 
 const sections = new Map([
   ['updates', '产品动态'], ['blog', '官方博客'], ['academy', '教程学院'],
-  ['help', '帮助中心'], ['faq', '常见问题'], ['cases', '创作案例'], ['prompts', '提示词库'],
+  ['help', '帮助中心'], ['faq', '常见问题'], ['cases', '创作案例'],
 ]);
 const levels = new Map([['beginner','初级'], ['intermediate','进阶'], ['professional','专业']]);
 type Chapter = { seconds: number; title: string; step?: number };
@@ -92,7 +92,7 @@ export function upload(value: unknown, allowedOrigins: readonly string[] = defau
 // 正文禁用原始 HTML。外链只在读者点击后打开，插图仅从本地媒体库加载。
 // 站内只接受读者栏目的地址，不开放后台、草稿和任意相对路径。
 function readerLink(url: string) {
-  return /^\/(?:academy|paths|cases|prompts|changelog|blog|help|faq)(?:\/(?!\.{1,2}(?:[/?#]|$))[a-zA-Z0-9._~-]+)?\/?(?:\?(?:topic=[a-zA-Z0-9._~-]+|q=(?:[a-zA-Z0-9._~+-]|%[0-9a-fA-F]{2})+))?(?:#step-[1-9]\d*)?$/.test(url);
+  return /^\/(?:academy|paths|cases|changelog|blog|help|faq)(?:\/(?!\.{1,2}(?:[/?#]|$))[a-zA-Z0-9._~-]+)?\/?(?:\?(?:topic=[a-zA-Z0-9._~-]+|q=(?:[a-zA-Z0-9._~+-]|%[0-9a-fA-F]{2})+))?(?:#step-[1-9]\d*)?$/.test(url);
 }
 md.validateLink = url => readerLink(url) || !!httpsUrl(url) || !!upload(url) || practice.test(url) || canvas.test(url);
 md.renderer.rules.link_open = (tokens, i, options, _env, renderer) => {

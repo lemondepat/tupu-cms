@@ -53,7 +53,7 @@ test('草稿预览显示中文栏目、场景、难度、章节和可复制提�
   assert.match(html, /跟练第 2 步/);
   assert.match(html, /第一行\n&lt;\/pre&gt;/);
   assert.doesNotMatch(html, /<script>|<img>/);
-  assert.match(renderPreview({section:'prompts'}), /提示词库/);
+  assert.match(renderPreview({section:'cases'}), /创作案例/);
 });
 
 test('章节允许小数秒，清除多余键，拒绝无效数组、负时间、空白标题和无效步骤', () => {

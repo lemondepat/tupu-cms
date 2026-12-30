@@ -10,7 +10,6 @@ const routes = new Map([
   ['help', '/help'],
   ['faq', '/faq'],
   ['cases', '/cases'],
-  ['prompts', '/prompts'],
 ]);
 
 function EditorialChecks({ document, documentId, activeTab }: EditViewContext) {

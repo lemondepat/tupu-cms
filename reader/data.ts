@@ -2,7 +2,6 @@ export const sections = [
   { key: 'academy', path: '/academy', title: '教程学院' },
   { key: 'paths', path: '/paths', title: '学习路径' },
   { key: 'cases', path: '/cases', title: '创作案例' },
-  { key: 'prompts', path: '/prompts', title: '提示词库' },
   { key: 'updates', path: '/changelog', title: '产品动态' },
   { key: 'blog', path: '/blog', title: '官方博客' },
   { key: 'help', path: '/help', title: '帮助中心' },
